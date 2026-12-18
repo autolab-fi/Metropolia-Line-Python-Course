@@ -2,10 +2,12 @@
 index: 35
 module: module_11
 task: navigation
-previous: code_clinic
+previous: sandbox
 next: perimeter
 ---
 # Task 1 Navigation
+
+**Completion:** Pass **Verify on robot**. The simulator is available for practice.
 
 ## Objective
 Demonstrate your ability to navigate a custom route by sequentially combining distance movement and precise angle turns.

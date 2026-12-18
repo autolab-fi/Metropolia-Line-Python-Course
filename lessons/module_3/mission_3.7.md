@@ -50,6 +50,8 @@ if sensor_data[0] > threshold and sensor_data[7] > threshold:
 
 ## Assignment
 
+For safety, keep the last steering command during a brief gap. If all eight readings stay at or below the threshold for 15 consecutive samples, stop both motors and exit the loop.
+
 Upgrade your autonomous line-following algorithm. Use `or` to create robust steering zones. Start with sensitivity `245`, threshold `700`, speed `30` and turn speed `3`. Right sensors `0–2`: use `(speed, turn_speed)`; left sensors `5–7`: use `(turn_speed, speed)`. The start is `(75, 16)` cm, facing right. Pass `(105, 60)`, `(60, 79)`, then `(80, 16)` cm in order. The checker ends the run; no intersection stop is required on this track.
 
 ## Conclusion

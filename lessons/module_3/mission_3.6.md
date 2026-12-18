@@ -75,9 +75,17 @@ while True:
             print("Line lost. Stop and check the starting position.")
             break
 
+    if left_speed == 0 and right_speed == 0:
+        robot.stop()
+        print("Complete the steering branch before running.")
+        break
     robot.run_motors_speed(left_speed, right_speed)
     time.sleep(0.02)
 ```
+
+## If the rover stops immediately
+
+Replace only the three marked speed pairs. A zero pair stops both wheels. Keep one motor command at the bottom of the loop. Extra calls, reverse speeds or long pauses inside a branch can interrupt steering before the next sensor reading.
 
 ## Next step
 This controller makes simple left/center/right decisions. In the next mission you will express the zone conditions yourself with logical operators and follow a longer route with bends.

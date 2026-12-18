@@ -8,6 +8,8 @@ next: while_loops
 
 # Mission 2.5 Encoder Theory
 
+**Completion:** Pass **Verify on robot**. The simulator is available for practice.
+
 ## Objective
 Learn about encoders and their purpose in precise robot movement.
 
@@ -54,7 +56,8 @@ print("The value of Pi is:", math.pi)
 ```
 
 ### 4. Distance and Rotation
-For a wheel with radius R, one full rotation covers a distance of L = 2 × π × R (the wheel's circumference). Our robot's wheels have a radius of **3.4 cm**, so one full rotation is approximately **21.4 cm**.
+For a wheel with radius R, one full rotation covers a distance of L = 2 × π × R (the wheel's circumference). Use **R = 3.4 cm** for this exercise. One full rotation then corresponds to about **21.4 cm**. The formula estimates travel along the left wheel's path. The camera tracks the rover's centre, so the two distances can differ.
+
 
 ## Assignment: The Calibration Challenge
 Your task is to find the perfect "pulse" for your robot to make it drive almost exactly one full wheel rotation and calculate the distance traveled.
@@ -64,18 +67,16 @@ Your task is to find the perfect "pulse" for your robot to make it drive almost 
 2. **Calibration:** Experiment with the PWM value and the `time.sleep` duration to get the encoder readings for both wheels between **310 and 360 degrees**.
 3. **Stopping:** **Do not use `robot.stop()`**. Instead, use `robot.stop_motor_left()` and `robot.stop_motor_right()` to keep the encoder data visible.
 4. **Distance Calculation:** Use the math library to calculate how many centimeters the robot traveled based on the left wheel's degrees.
-5. **Output:** Wait briefly after stopping, then print the final values with labels `Encoder degrees left:`, `Encoder degrees right:` and `Distance in cm:`. Both wheels must meet the angle range.
+5. **Output:** Wait briefly for both wheels to settle, then print the measured values with the labels `Encoder degrees left:`, `Encoder degrees right:` and `Distance in cm:`. Tune the pulse separately in the simulator and on the robot.
 
 **Hint:** To calculate distance, remember that a full 360° turn equals the wheel's circumference (2 × π × radius). Your distance is just a fraction of that circumference based on the angle you measured.
 
 **Distance Formula:**
 ```python
-radius = 3.4  # Robot wheel radius in cm
-distance = (encoder_degrees / 360) * (2 * math.pi * radius)
+R = 3.4  # Wheel radius for this exercise in cm
+distance = (left_deg / 360) * (2 * math.pi * R)
 ```
 
 ## Conclusion
 
-Congratulations! You have successfully calibrated your system and bridged the gap between raw sensor data and real-world measurements.
-
-By reading the encoders directly, you've seen that the robot is no longer just "guessing" time—it is actually measuring its physical displacement. Understanding this feedback loop is what separates a simple toy from a precise autonomous machine. In the next mission, we will use While Loops to make the robot monitor these values automatically and stop exactly at a target distance!
+You used wheel rotation to estimate the distance travelled. In the next mission, use a while loop to stop the rover before a wall.

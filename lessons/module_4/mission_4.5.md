@@ -8,6 +8,8 @@ next: data_logging
 
 # Mission 4.5 Working with Multiple Sensors
 
+**Completion:** Pass **Verify on robot**. The simulator is available for practice.
+
 Starting settings for this exercise: `sensitivity = 245`, `threshold = 700`, `speed = 30`, `turn_speed = 3`.
 Sensitivity is the Octoliner setup value (0–255); the detection threshold is a separate value applied to analog readings. Check the readings if lighting or sensor position changes.
 
@@ -54,20 +56,22 @@ while True:
 ```
 
 ## Assignment
+
+For safety, keep the last steering command during a brief gap. If all eight readings stay at or below the threshold for 15 consecutive samples, stop both motors and exit the loop.
 Merge your systems! Program the rover to follow the track. If it sees a Green zone, it must turn on its LED (Pin 15) while continuing to drive. If it sees a Blue zone, the mission is complete, and it must stop permanently.
 
 **Requirements:**
 1. Hardware: Initialize the shared I2C bus, Octoliner, Color Sensor, and the LED on Pin 15.
 2. Function: Copy your completed `detect_color_name(r, g, b)` function from Mission 4.4 and paste it into your code.
     * *Hint*: For your first test run, you might need to adjust your thresholds for Green and Blue, as the black line might interfere with the sensor. To see exactly what the robot sees, add a temporary print statement inside your function right after calculating the ratios: `print(f"R: {r_ratio} | G: {g_ratio} | B: {b_ratio}")`
-   On the Metropolia track, following the black line gives weaker color contrast than holding the sensor over a solid patch. Measured normalized values were G=0.332–0.342 on green, B=0.253–0.256 on blue, and G<=0.313 / B<=0.243 on the sampled floor. Start with the conditions below, then inspect your own readings if lighting or sensor placement changes:
+   On the Metropolia track, following the black line gives weaker color contrast than holding the sensor over a solid patch. Measured normalized values were G=0.330–0.396 on green, B=0.253–0.258 on blue, and G<=0.313 / B<=0.246 on the sampled floor. Start with the conditions below, then inspect your own readings if lighting or sensor placement changes:
 
    ```python
    if r_ratio > 0.55:
        return "Red"
    elif g_ratio > 0.325 and r_ratio < 0.45 and g > 1.3 * b:
        return "Green"
-   elif b_ratio > 0.245 and r_ratio < 0.45:
+   elif b_ratio > 0.250 and r_ratio < 0.45:
        return "Blue"
    return "Floor"
    ```

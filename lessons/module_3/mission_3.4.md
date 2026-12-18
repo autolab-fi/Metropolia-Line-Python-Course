@@ -8,7 +8,8 @@ next: led_feedback
 
 # Mission 3.4 Arrays and Spatial Logic
 
-**Completion:** Pass **Check in simulator** or **Verify on robot**.
+**Completion:** Pass **Check in simulator** or **Verify on robot** to complete this activity and receive the same Moodle grade. Choose either option.
+
 
 Read the three zones independently. A wide line or a crossing can activate several zones at once; no zone has priority.
 

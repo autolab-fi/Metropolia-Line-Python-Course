@@ -8,7 +8,8 @@ next: simple_line_follower
 
 # Mission 3.5 Visual Telemetry (LEDs)
 
-**Completion:** Pass **Check in simulator** or **Verify on robot**.
+**Completion:** Pass **Check in simulator** or **Verify on robot** to complete this activity and receive the same Moodle grade. Choose either option.
+
 
 Extend your scanner from **3.4** with a light that signals detection of the marked line in **any zone**.
 

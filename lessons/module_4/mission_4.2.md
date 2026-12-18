@@ -8,6 +8,8 @@ next: color_sensor_basics
 
 # Mission 4.2 Telemetry
 
+**Completion:** Pass **Verify on robot**. The simulator is available for practice.
+
 ## Objective
 Learn how to track real-world execution time, perform mathematical operations to calculate the robot's actual speed, and construct structured telemetry reports using Python f-strings.
 
@@ -68,5 +70,4 @@ Your task is to conduct a speed test. You will command the rover to drive a spec
   `STATUS:name=<your_robot_name>;dist=<your_distance>;time=<your_duration>;speed=<your_speed>;ready=<is_ready_status>`
 
 ## Conclusion
-Excellent work! You have successfully utilized a data structure to store and execute a complex navigation plan.
-Using lists makes your code significantly cleaner and highly scalable!
+You measured the travel time for 40 cm and calculated the rover’s average speed. Multiply the reported speed by the duration to check your result. The product should be close to 40 cm (within 2.5% for rounding). The robot check finishes as soon as it confirms the movement and a valid report.

@@ -2,11 +2,13 @@
 index: 23
 module: module_4
 task: color_sensor_basics
-previous: telemetry_reporting
+previous: telemetry
 next: color_classification
 ---
 
 # Mission 4.3 Color Sensor Basics
+
+**Completion:** Pass **Verify on robot**. The simulator is available for practice.
 
 ## Objective
 Understand the RGB color model, initialize the TCS34725 color sensor via the I2C interface, and read raw color data from the Martian test terrain across multiple zones.
@@ -63,7 +65,7 @@ print(f"Red: {r}, Green: {g}, Blue: {b}")
 The rover starts at **(125, 84) cm**, facing toward the top of the camera image, along the right-hand color corridor. Take six readings, each followed by a 10 cm forward move. Use `robot.move_forward_speed_distance(40, 10)` for these short scanning steps; the lower speed helps the robot stop consistently.
 Mission Control has positioned the rover at the start of a straight testing corridor containing colored geological anomalies.
 
-You must program the rover to act as a **Linear Scanner**: it will take a series of short steps forward, stopping to scan and report the raw RGB values of the surface after each step.
+You must program the rover to act as a **Linear Scanner**: it will take a series of short steps forward, stopping to scan and report the raw RGB values before each move.
 
 **Requirements:**
 1. Set up the hardware: initialize the `Robot` and the `tcs3472` color sensor on the I2C bus (`sda=21`, `scl=22`).

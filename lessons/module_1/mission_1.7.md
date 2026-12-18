@@ -47,17 +47,21 @@ robot.move_forward_distance(20) # You can also write comments here
 
 ## Assignment
 
-You need to navigate the robot through a specific route to visit **4 survey waypoints**. The on-screen mineral icons are checkpoint markers; the robot does not physically collect samples. You must use **comments** to label each section of the journey.
-    * Example: `# Moving to Point 1`, `# Visiting Survey Point 2`, `# Returning to base`.
+Visit four survey waypoints on the Jezero track. The mineral icons on screen mark the checkpoints.
 
-![trajectory](https://raw.githubusercontent.com/autolab-fi/Metropolia-Line-Python-Course/main/images/jezero/sequential-route.svg)
+Start facing right. Visit all four checkpoints in order. Write **at least three Python comments** to explain the stages of your route, for example `# Turn towards checkpoint 2`.
 
-You can refresh your memory of the library functions by revisiting the previous lessons.
+| Segment | Move forward | Then turn |
+|---|---:|---|
+| Start → 1 | 35 cm | Left 90° |
+| 1 → 2 | 25 cm | Right 90° |
+| 2 → 3 | 35 cm | Right 90° |
+| 3 → 4 | 25 cm | Finish |
 
-**Hint:** Break the path down into small steps. Write code for the first leg, run it, test it, and then add the next leg.
+![Four survey waypoints on the Jezero track](https://raw.githubusercontent.com/autolab-fi/Metropolia-Line-Python-Course/main/images/jezero/sequential-route.svg)
 
-## Conclusion
+## Check your work
 
-Mission accomplished! You have successfully programmed a multi-step autonomous route and learned to keep your code clean with comments.
+Practise one segment at a time. At checkpoint 4 the rover should be level with its starting point and facing down. Submit the full route for grading.
 
-You have completed your first planned route. Return to Moodle and continue with Programming Robot Movement.
+Return to Moodle and continue with **Programming Robot Movement**.

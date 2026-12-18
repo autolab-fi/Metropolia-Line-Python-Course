@@ -3,9 +3,11 @@ index: 37
 module: module_11
 task: visual_telemetry
 previous: perimeter
-next: debugging
+next: adaptive_racing
 ---
 # Task 3 Visual Telemetry
+
+**Completion:** Pass **Verify on robot**. The simulator is available for practice.
 
 Starting settings for this exercise: `sensitivity = 245`.
 Sensitivity is the Octoliner setup value (0–255); the detection threshold is a separate value applied to analog readings. Check the readings if lighting or sensor position changes.

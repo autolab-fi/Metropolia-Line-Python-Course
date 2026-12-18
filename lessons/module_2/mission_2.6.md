@@ -8,6 +8,8 @@ next: intro_to_octoliner
 
 # Mission 2.6 While Loops
 
+**Completion:** Pass **Verify on robot**. The simulator is available for practice.
+
 ## Objective
 Understand the fundamental logic of **While Loops** compared to For Loops, and use active sensor monitoring to stop a robot with precision.
 
@@ -44,7 +46,7 @@ A `while` loop checks the condition before every single step.
 2.  **Act:** If `True`, keep the motors running.
 3.  **Repeat:** Go back to step 1.
 
-If the condition becomes `False` (distance less then 10 cm), the loop breaks immediately, and the code moves to the next commands.
+If the condition becomes `False` (distance at most 10 cm), the loop breaks immediately, and the code moves to the next commands.
 
 ## Assignment: Don't Hit the Wall
 **The Scenario:** You are in a testing tunnel. There is a wall exactly **40 cm** away.
@@ -52,24 +54,24 @@ Your navigation computer is damaged, so you cannot use high-level functions like
 
 **Your Task:** Drive **35 cm** and stop safely before the wall. Leave a 5 cm margin for coasting and differences between encoder estimates and camera measurements. The wall is at 40 cm.
 
-**Note:** The robot has a wheel radius of **3.4 cm**, so the distance traveled on one full rotation (360°) is approximately **21.4 cm**. Use this formula to calculate the target encoder degrees:
+**Note:** Use the same wheel radius as in Mission 2.5 (**3.4 cm**), so the distance traveled on one full rotation (360°) is approximately **21.4 cm**. Use this formula to calculate the target encoder degrees:
 
 **Formula:**
 ```python
-target = (Target_cm / (2 * math.pi * radius)) * 360
+target = (Target_cm / (2 * math.pi * R)) * 360
 ```
 
 **Requirements:**
-1.  **Math:** Calculate the `target` degrees for **35 cm** using **R = 3.4 cm** and reset the encoders.
-2.  **Manual Start:** Turn on both motors at **Low Speed (150)**.
-    * *Why Low Speed?* With high speed we cannot check the data fast enough, so the robot will hit the wall.
+1.  **Math:** Replace `None` in the starter. Calculate the `target` degrees for **35 cm** using **R = 3.4 cm** and reset the encoders.
+2.  **Manual Start:** Turn on both motors at low PWM values near 150. Adjust each side separately to reduce drift.
+    * *Why Low Speed?* With high speed we cannot check the data fast enough, so the rover may overshoot the target.
 3.  **The Loop:** Create a `while` loop that runs as long as the encoder has not reached the target (check only the left encoder for simplification).
     * Inside the loop, **print** the encoder value periodically (for example, every 45 degrees), rather than on every iteration. Print the final value after stopping as `Final encoder degrees: <value>`.
     * **Crucial:** Add `time.sleep(0.02)` inside the loop. This small delay prevents the processor from "choking" on data and keeps the readings stable.
 4.  **Manual Stop:** Immediately after the loop, turn off the motors using `stop_motor_left()` and `stop_motor_right()`.
 
 **Expected Behavior:**
-* The robot should stop before hitting the wall at 40 cm
+* The robot should stop before the wall at 40 cm. The camera measures displacement of the rover, while your code estimates distance from the left wheel.
 * You'll notice some "coasting" — the robot continues rolling briefly after the loop exits
 
 ## Conclusion

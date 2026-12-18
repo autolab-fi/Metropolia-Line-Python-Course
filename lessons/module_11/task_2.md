@@ -7,6 +7,8 @@ next: visual_telemetry
 ---
 # Task 2 Perimeter
 
+**Completion:** Pass **Verify on robot**. The simulator is available for practice.
+
 ## Objective
 Demonstrate your ability to optimize code and execute repetitive geometric maneuvers using a `for` loop.
 

@@ -3,13 +3,12 @@ index: 14
 module: module_3
 task: intro_to_octoliner
 previous: while_loops
-next: conditional_logic_reactive
+next: conditional_logic
 ---
 
 # Mission 3.1 Introduction to Octoliner Sensor
 
-**Completion:** Pass **Verify on robot** to complete this activity and receive the Moodle grade. The simulator is available for practice.
-
+**Completion:** Pass **Verify on robot**. The simulator is available for practice.
 
 Starting settings for this exercise: `sensitivity = 230`.
 Sensitivity is the Octoliner setup value (0–255); the detection threshold is a separate value applied to analog readings. Check the readings if lighting or sensor position changes.

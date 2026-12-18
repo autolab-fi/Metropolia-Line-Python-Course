@@ -13,7 +13,7 @@ next: test_drive
 
 ## Objective
 
-Explore the workspace and learn how to launch the Metropolia research rover activities from Moodle.
+Run the supplied diagnostic on the Jezero research rover and compare the motion with the commands in the Editor.
 
 ![Beginner](https://img.shields.io/badge/Difficulty-Beginner-green)
 
@@ -31,26 +31,30 @@ Start by learning the controls, then read the sensors, follow the survey route a
 
 *Camera frame from a recorded Metropolia robot run. This is the physical laboratory; the browser simulator is shown separately below.*
 
-## Open your workspace from Moodle
+## Open the activity from Moodle
 
-Open each assignment from Moodle. Ondroid opens in a new window or tab and signs you in automatically through LTI. **You do not need a separate Ondroid account or registration.** Allow pop-ups for your Moodle site if the launch window is blocked.
-
-If your session expires, return to the Moodle activity and launch it again. Do not bookmark temporary launch links.
+Launch each assignment from its own Moodle activity. Ondroid signs you in through LTI. You do not need a separate registration or group key. Allow pop-ups for Moodle if your browser blocks the new tab. If your session expires, open the activity again from Moodle.
 
 ## Your workspace
 
-The screenshot below shows the current workspace with a **Test Drive example**. The panel sizes have been adjusted so that the code, output and simulator are easy to see. Your initial layout may use different sizes.
+![Example workspace with the lesson, code editor, output and simulator](https://raw.githubusercontent.com/autolab-fi/Metropolia-Line-Python-Course/main/images/platform/ondroid-workspace-jezero-20261007.png)
 
-![Current Ondroid workspace: Lesson on the left, Editor above Output and Run on the right](https://raw.githubusercontent.com/autolab-fi/Metropolia-Line-Python-Course/main/images/platform/ondroid-workspace-jezero-20261007.png)
+* **Lesson** shows the instructions and completion requirements.
+* **Editor** holds your Python program in `main.py`.
+* **Output** shows printed messages, errors and verification feedback.
+* **Run** shows the simulator or the **Physical lab** view.
 
-* **Lesson:** read the objective, explanations and assignment instructions.
-* **Editor:** write your Python program in `main.py`.
-* **Output:** read printed messages, errors and execution feedback.
-* **Run:** view the browser simulator or select **Physical lab** for the real-robot view.
+Drag the dividers to resize panels. **Reset** in the header restores the layout. Reset in the Editor restores the starter code.
 
-Drag the panel dividers to change their sizes. The **Reset** button in the workspace header restores the layout; the separate reset control in the Editor restores starter code.
+## Assignment
 
-## Simulator and physical robot
+The Editor already contains a diagnostic program. Read the four commands that start with `rover.` before you run it. Where do you expect the rover to finish, and which way will it face?
+
+1. Select **Test in simulator** to practise. Watch the rover travel 15 cm forward and 15 cm backward, then turn 90° left and 90° right.
+2. Compare the final position and heading with the start. The rover should return close to its starting pose. Check **Output** for the two test messages and `DIAGNOSTIC COMPLETE. SYSTEMS NOMINAL.`
+3. Submit the supplied program with **Check in simulator** or **Verify on robot**. For a physical run, wait for the queue and compare the recording with your prediction. Check the verification result for your grade.
+
+If the diagnostic is missing, save a copy of any edits you want to keep before restoring the starter code with **Reset** in the Editor.
 
 **Check in simulator** runs your current code in the browser when simulation is available for the assignment. The image below is a close-up of the **Run → Simulator** panel after the Test Drive example. This is a simulated robot and track, not a camera feed from the laboratory.
 
@@ -62,17 +66,11 @@ For 18 of the 21 core activities, a successful **Check in simulator** or **Verif
 
 Three activities require a successful **Verify on robot**: **Electric Motors**, **Introduction to Octoliner Sensor**, and **Adaptive Speed**. You can practise these in the simulator first.
 
-Earlier simulator runs were practice. To receive credit under the new rule, run **Check in simulator** once more.
-
 Sandbox is optional practice. Activities outside the 21 core Moodle activities retain their own completion rules.
 
 *Screenshots captured on 7 October 2026.*
 
-## Assignment
-
-1. Locate Lesson, Editor, Output and Run in your workspace.
-2. Read the distinction between **Check in simulator** and **Verify on robot** above. Click **Check in simulator** with the starter comments to mark this introduction complete; no Python program is needed.
-3. Return to Moodle and open **Test Drive** to write and run your first movement program.
+Return to Moodle and open **Test Drive** to write your own movement program.
 
 ## Continue through the course
 

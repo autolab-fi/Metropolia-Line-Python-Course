@@ -3,7 +3,7 @@ index: 21
 module: module_4
 task: python_lists
 previous: logical_operators
-next: telemetry_reporting
+next: telemetry
 ---
 
 # Mission 4.1 Python Lists (Waypoints)

@@ -22,20 +22,20 @@ Learn how to build an upgraded Relay (Bang-Bang) controller using the continuous
 ## Introduction
 In Module 3, you built a Relay Controller by checking multiple individual sensors (Index 1, 3, 6) to decide whether to turn left or right. It worked, but the code was long and complex.
 
-Now that we have the `track_line()` function, which gives us a single continuous Error value from `-1.0` to `1.0`, writing that same controller becomes incredibly simple. 
+Now that we have the `track_line()` function, which gives us a single continuous Error value from `-1.0` to `1.0`, writing that same controller becomes incredibly simple.
 
 Before we jump into the advanced math of Proportional Control, we will use this Error value to rewrite our Bang-Bang logic. We will also build a safety net to prevent the robot from driving blindly if it loses the track!
 
 ## Theory
 
 ### 1. The "Memory" Feature of `track_line()`
-The `track_line()` function has a feature: **Memory**. 
-If the rover takes a corner too fast and the line completely disappears from all sensors, `track_line()` doesn't just output `0.0`. It remembers the *last known position* (e.g., `1.0` if it drove off to the right) and continues to return that value. 
+The `track_line()` function has a feature: **Memory**.
+If the rover takes a corner too fast and the line completely disappears from all sensors, `track_line()` doesn't just output `0.0`. It remembers the *last known position* (e.g., `1.0` if it drove off to the right) and continues to return that value.
 
 This prevents the robot from suddenly stopping or jerking, but it creates a new problem: if the robot is lifted into the air or completely loses the track, it will blindly spin in circles forever, thinking the line is still there!
 
 ### 2. The Failsafe & the `max()` Function
-To prevent blind driving, we need a Failsafe. We cannot trust `track_line()` if the robot is completely off the track. Instead, we must look at the raw analog data. 
+To prevent blind driving, we need a Failsafe. We cannot trust `track_line()` if the robot is completely off the track. Instead, we must look at the raw analog data.
 
 You already know how to read the raw light levels of all 8 sensors:
 ```python
@@ -53,26 +53,29 @@ highest_value = max(sensor_array) # Returns 800
 If the highest value in our sensor array is less than 700, it means even the "darkest" spot the sensor sees is still too bright. The robot is completely blind and we must trigger an Emergency Stop.
 
 ### 3. Thresholding the Error
-Instead of asking "Does Sensor 1 see the line?", we now ask "Is the Error large enough?". 
+Instead of asking "Does Sensor 1 see the line?", we now ask "Is the Error large enough?".
 We can create "zones" using simple math thresholds:
 * If `position < -0.3`: The line is too far left. We need to steer left.
 * If `position > 0.3`: The line is too far right. We need to steer right.
 * `else`: The line is somewhere near the center (`0.0`). Drive straight!
 
 ## Assignment
+
+Pass all three checkpoints in order. The physical check stops automatically at the third checkpoint. Path estimates the distance travelled along the route from camera frames.
 You will write an upgraded autonomous line-following program. The rover must use raw analog data to catch tracking errors and steer itself using the new Error thresholds.
 
 **Requirements:**
-1. **Setup:** Make sure your sensitivity is set manually using `octoliner.set_sensitivity()`.
+1. **Setup:** Use `octoliner.set_sensitivity(245)`. The matching raw line-loss threshold for this exercise is `700`.
 2. **The Tracking Loop:** Create a `while True:` loop. Inside the loop:
    * Read the raw data with `octoliner.analog_read_all()`
    * Read the position
-3. **Failsafe Check:** First, check `if max(sensor_array) < 700:`. If True, print a critical error message, stop the motors, and `break` the loop.
+3. **Failsafe Check:** First, check `if max(sensor_array) < 700:`. Count consecutive low readings using the filter in the starter code. On the fifth low reading, print a critical error message, stop the motors, and `break` the loop. Reset the counter when the line is detected.
 4. **Steering Logic:** If the line is successfully detected (`else:`), use an `if / elif / else` block to check the `position` variable:
    * If `< -0.3`: Turn Left (e.g., Left: `5`, Right: `25`)
    * If `> 0.3`: Turn Right (e.g., Left: `25`, Right: `5`)
    * Otherwise: Drive Straight (e.g., `20`, `20`)
 
+A brief weak reading can occur at the edge of the line. Keep the starter filter unchanged and resume steering when the line returns.
 Follow the line through all three checkpoints in order: `(105, 60)`, `(60, 79)`, then `(80, 16)` cm. Moving a sufficient distance alone does not complete the task.
 
 Watch how much cleaner your steering logic has become!
@@ -80,6 +83,6 @@ Watch how much cleaner your steering logic has become!
 ## Conclusion
 Mission accomplished! You have successfully modernized your autonomous control system.
 
-By using the raw analog data for your failsafe, your software is protected from driving blindly in circles. By using the Error value for steering, you reduced a massive block of individual sensor checks into just three clean lines of logic. 
+By using the raw analog data for your failsafe, your software is protected from driving blindly in circles. By using the Error value for steering, you reduced a massive block of individual sensor checks into just three clean lines of logic.
 
 However, the rover still wobbles because it uses hard, fixed-speed turns. In the next mission, we will finally use the Error value to calculate exactly *how hard* the robot needs to turn. Get ready for the Proportional Controller!

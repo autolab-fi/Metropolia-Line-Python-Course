@@ -3,7 +3,7 @@ index: 16
 module: module_3
 task: processing_sensor_data
 previous: conditional_logic
-next: reading_multiple_sensors
+next: arrays_and_elif
 ---
 
 # Mission 3.3 Processing Sensor Data
@@ -66,6 +66,7 @@ Your rover must perform an active scan of the Martian test terrain. Write a prog
 
 **Requirements:**
 1. **The Function Definition:** Create a custom function named `detect_line` that accepts two parameters: `(distance, threshold)`.
+2. **Starting settings:** Use `distance = 1` cm, `threshold = 900`, and Octoliner sensitivity `243`. The scan covers 15 cm in 15 steps. Print alerts only for measured values greater than 900. At least two readings above the threshold must be reported while crossing the marked layer.
 3. **The Scanning Loop:** Inside the function, create a `for` loop that repeats 15 times. In each iteration:
     * Move the robot forward by the `distance` parameter.
     * Read the values of **Sensor 3** and **Sensor 4**.

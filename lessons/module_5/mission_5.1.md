@@ -3,7 +3,7 @@ index: 27
 module: module_5
 task: concept_of_error
 previous: data_logging
-next: failsafe_protocols
+next: upgraded_relay_controller
 ---
 
 # Mission 5.1 The Concept of Error

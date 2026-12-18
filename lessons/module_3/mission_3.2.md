@@ -11,6 +11,7 @@ next: processing_sensor_data
 **Completion:** Pass **Check in simulator** or **Verify on robot** to complete this activity and receive the same Moodle grade. Choose either option.
 
 
+
 Starting settings for this exercise: `sensitivity = 243`, `threshold = 800`.
 Sensitivity is the Octoliner setup value (0–255); the detection threshold is a separate value applied to analog readings. Check the readings if lighting or sensor position changes.
 
@@ -56,6 +57,7 @@ print("Task finished.")
 ```
 
 ## Assignment
+
 Write a reactive program where the robot drives forward, searches for a dark line using a central sensor, and stops the motors the exact moment it finds one.
 
 **Requirements:**
@@ -66,7 +68,7 @@ Write a reactive program where the robot drives forward, searches for a dark lin
 5. Implement conditional logic (`if` statement) inside your loop:
     * The exact moment the sensor's value indicating the black line (e.g. > 800 - we'll discuss it in the next lesson), your program must cut power to the motors.
     * Immediately after stopping the motors, execute a `break` command to completely exit the monitoring loop.
-6. Print a success message (e.g., `"Target found. Rover stopped."`) to the terminal once the loop has been broken.
+6. After leaving the loop, print exactly `Target found. Rover stopped.` on its own line. Keep both full stops and the capital letters.
 
 ## Conclusion
 Brilliant! Your rover is now truly reactive. It can independently decide when to terminate a movement task based on its physical environment, rather than blindly following a timer.

@@ -10,8 +10,8 @@
                 "url": "https://raw.githubusercontent.com/autolab-fi/Metropolia-Line-Python-Course/main/lessons/module_1/mission_1.1.md",
                 "sn": 1,
                 "name": "Welcome to Jezero Rover Exploration",
-                "description": "Explore the Jezero rover workspace and learn how to open activities from Moodle.",
-                "template": "# Welcome to Jezero Rover Exploration.\n# Read the lesson, then click Check in simulator to complete this introduction.\n# No Python program is needed here.\n# Return to Moodle and open Test Drive for your first program.\n",
+                "description": "Run the supplied diagnostic on the Jezero research rover and compare the motion with the commands in the Editor.",
+                "template": "from lineRobot import Robot\n\nprint(\"JEZERO ROVER DIAGNOSTIC\")\nrover = Robot()\n\nprint(\"[1/2] Drive: forward 15 cm, then backward 15 cm\")\nrover.move_forward_distance(15)\nrover.move_backward_distance(15)\n\nprint(\"[2/2] Steering: left 90 degrees, then right 90 degrees\")\nrover.turn_left()\nrover.turn_right()\n\nprint(\"DIAGNOSTIC COMPLETE. SYSTEMS NOMINAL.\")\n",
                 "executionMode": "simulation-or-lab"
             },
             {
@@ -82,7 +82,7 @@
                 "sn": 8,
                 "name": "Electric Motors",
                 "description": "Understanding motor control basics and timing.",
-                "template": "from lineRobot import Robot\nimport time\n\nrobot = Robot()\n\n# Write code here",
+                "template": "from lineRobot import Robot\nimport time\n\nrobot = Robot()\n\n# TODO: Set both wheel speeds, wait for a timed interval, then stop.\n",
                 "executionMode": "simulation-and-lab"
             },
             {
@@ -91,7 +91,7 @@
                 "sn": 9,
                 "name": "Differential Drive",
                 "description": "Using PWM to control speed and correct drift.",
-                "template": "from lineRobot import Robot\nimport time\n\nrobot = Robot()\n\n# TODO: Start the left motor with a raw PWM value\n# TODO: Start the right motor with a slightly different PWM value to fix the drift\n\n# Wait for 3 seconds\ntime.sleep(3)\n\n# TODO: Stop the motors",
+                "template": "from lineRobot import Robot\nimport time\n\nrobot = Robot()\n\n# TODO: Start the left motor with a raw PWM value\n# TODO: Start the right motor with raw PWM. Adjust if the rover drifts.\n\n# Start with 3 seconds; tune if measured movement is shorter\ntime.sleep(3)\n\n# TODO: Stop the motors\n",
                 "executionMode": "simulation-and-lab"
             },
             {
@@ -100,7 +100,7 @@
                 "sn": 10,
                 "name": "Defining Functions",
                 "description": "Creating reusable code blocks for movement.",
-                "template": "from lineRobot import Robot\nimport time\n\nrobot = Robot()\n\n# Define your function here\ndef turn_180():\n    pass\n\n# Call your function\n# turn_180()",
+                "template": "from lineRobot import Robot\nimport time\n\nrobot = Robot()\n\n# Define your function here\ndef turn_180():\n    pass\n\n# Call your function\n# turn_180()\n",
                 "executionMode": "simulation-or-lab"
             },
             {
@@ -109,7 +109,7 @@
                 "sn": 11,
                 "name": "For Loops",
                 "description": "Repeating actions efficiently using loops.",
-                "template": "from lineRobot import Robot\nimport time\n\nrobot = Robot()\n\nside = 60\nstep = 5 \n\n# TODO: Set up a loop to repeat the pattern 10 times using 'for'\n# TODO: Inside the loop, calculate the distance and move the robot\n\nrobot.stop()",
+                "template": "from lineRobot import Robot\nimport time\n\nrobot = Robot()\n\nside = 60\nstep = 5\n\n# TODO: Set up a loop to repeat the pattern 10 times using 'for'\n# TODO: Inside the loop, move, turn right by 90 degrees, then shorten the next side by step\n\nrobot.stop()\n",
                 "executionMode": "simulation-or-lab"
             },
             {
@@ -118,7 +118,7 @@
                 "sn": 12,
                 "name": "Encoder Theory",
                 "description": "Reading sensor data to measure rotation and distance.",
-                "template": "from lineRobot import Robot\nimport time\nimport math\n\nrobot = Robot()\nR = 3.4\n\n# 1. Reset both encoders\n\n\n# 2. Pulse: Start motors using manual PWM and wait - here you need to adjust parameters\nrobot.run_motor_left(550)\nrobot.run_motor_right(550)\n# time.sleep()\n\n# 3. Stop motors manually to preserve encoder values\n\n# Wait for the wheels to settle before reading final values\ntime.sleep(0.2)\n\n# 4. Read and print the encoder degrees\nleft_deg = \nprint(\"Encoder degrees left:\", left_deg)\n\n# 5. Calculate distance in cm \ndistance = \n\n# 6. Print the distance result\nprint(\"Distance in cm:\", distance)\nright_deg =\nprint(\"Encoder degrees right:\", right_deg)\n",
+                "template": "from lineRobot import Robot\nimport math\nimport time\n\nrobot = Robot()\nR = 3.4\n\n# TODO: Reset both encoders.\n# TODO: Start both motors with raw PWM and add a short timed pulse.\n# Stop each motor separately so you can still read the encoders.\nrobot.stop_motor_left()\nrobot.stop_motor_right()\ntime.sleep(0.3)\n\n# TODO: Replace None with the two readings and the distance formula.\nleft_deg = None\nright_deg = None\ndistance = None\nprint(\"Encoder degrees left:\", left_deg)\nprint(\"Encoder degrees right:\", right_deg)\nprint(\"Distance in cm:\", distance)\n",
                 "executionMode": "simulation-and-lab"
             },
             {
@@ -127,7 +127,7 @@
                 "sn": 13,
                 "name": "While Loops",
                 "description": "Active monitoring and conditional stopping logic.",
-                "template": "# All imports that you need\n\nrobot = Robot()\nR = 3.4\nTarget_cm = 35\n\n# Calculate Target\n# target = ...\n\n# Reset Encoders\n\n# Run motors with low speed (values for each motor can be different)\nrobot.run_motor_left()\nrobot.run_motor_right()\n\n# The Active Loop\n#while  robot.encoder_degrees.... < ___:\n    # Print progress periodically (e.g. every 45 degrees), not every iteration\n    \n    # Small delay to let the processor send the print message \n    time.sleep(0.02)\n\n# This code only runs AFTER the loop finishes (Target Reached)\nrobot.stop_motor_left()\nrobot.stop_motor_right()\n\ntime.sleep(0.2)\nprint(\"Target reached!\")\n# print(\"Final encoder degrees:\", robot.encoder_degrees_left())",
+                "template": "from lineRobot import Robot\nimport math\nimport time\n\nrobot = Robot()\nR = 3.4\nTarget_cm = 35\n\n# TODO: Convert Target_cm to degrees and reset both encoders.\ntarget = None\n\nif target is not None:\n    # TODO: Start both motors at low PWM.\n    # TODO: Add a while loop comparing the left encoder with target.\n    # Inside the loop, print progress periodically and wait 0.02 s.\n\n    robot.stop_motor_left()\n    robot.stop_motor_right()\n    time.sleep(0.2)\n    print(\"Final encoder degrees:\", robot.encoder_degrees_left())\n",
                 "executionMode": "simulation-and-lab"
             }
         ]
@@ -144,7 +144,7 @@
                 "sn": 14,
                 "name": "Introduction to Octoliner Sensor",
                 "description": "Connect the Octoliner over I2C and read the central IR sensor to detect line contrast.",
-                "template": "# Write code here",
+                "template": "# Write code here\n",
                 "executionMode": "simulation-and-lab"
             },
             {
@@ -153,7 +153,7 @@
                 "sn": 15,
                 "name": "Conditional Logic & Reactive Behavior",
                 "description": "Use if/else and break to make the rover react and stop when a line is detected.",
-                "template": "from lineRobot import Robot\nimport machine\nimport time\nfrom octoliner import Octoliner\n\n# Initialize Hardware\nrobot = Robot()\ni2c = machine.I2C(scl=machine.Pin(22), sda=machine.Pin(21), freq=100000)\noctoliner = \n\noctoliner.set_sensitivity(243)\n\nrobot.run_motors_speed(20, 20)\n\n# Create While loop\nwhile :\n    \n    # Implement conditional logic\n    if  ___ > 800:\n        \n    time.sleep(0.05)\n\nprint(\"Target found. Rover stopped.\")",
+                "template": "from lineRobot import Robot\nimport machine\nimport time\nfrom octoliner import Octoliner\n\ni2c = machine.I2C(scl=machine.Pin(22), sda=machine.Pin(21), freq=100000)\noctoliner = Octoliner()\noctoliner.begin(i2c)\noctoliner.set_sensitivity(243)\nrobot = Robot()\n\nthreshold = 800\n\n# TODO: Start both motors at low speed before the loop.\nwhile True:\n    # TODO: Read and print sensor 3 on every iteration.\n    # TODO: If the reading exceeds threshold, stop and break.\n    break  # Remove this placeholder when your stop condition is ready.\n    time.sleep(0.05)\n\n# TODO: Report that the target was found.\n",
                 "executionMode": "simulation-or-lab"
             },
             {
@@ -162,7 +162,7 @@
                 "sn": 16,
                 "name": "Processing Sensor Data",
                 "description": "Apply comparison operators and booleans, then wrap threshold checks in a function.",
-                "template": "from lineRobot import Robot\nimport machine\nimport time\nfrom octoliner import Octoliner\n\n# Initialize Hardware\ni2c = machine.I2C(scl=machine.Pin(22), sda=machine.Pin(21), freq=100000)\noctoliner = Octoliner()\noctoliner.begin(i2c)\nrobot = Robot()\n\n# Define global variables and set sensitivity\nsensi = \nthreshold = \ndist = \noctoliner.set_sensitivity(sensi)\n\n# Define the detect_line function with parameters\ndef detect_line(distance, threshold):\n    found_minerals = False\n    \n    # Create a for loop (15 iterations)\n    \n        # Move robot forward by 'distance'\n    \n          print(\"Sensor 3 :\", sensor_3, \"Found geological layers!\")\n        \n       # Add a small delay (0.1s)\n        \n\n# Call the function here and pass your variables\n",
+                "template": "from lineRobot import Robot\nimport machine\nimport time\nfrom octoliner import Octoliner\n\ni2c = machine.I2C(scl=machine.Pin(22), sda=machine.Pin(21), freq=100000)\noctoliner = Octoliner()\noctoliner.begin(i2c)\noctoliner.set_sensitivity(243)\nrobot = Robot()\n\ndistance = 1\nthreshold = 900\n\ndef detect_line(distance, threshold):\n    # TODO: Repeat 15 times: move, read sensors 3 and 4,\n    # print an alert for each reading above threshold, then sleep(0.1).\n    pass\n\n# TODO: Call detect_line with distance and threshold.\n",
                 "executionMode": "simulation-or-lab"
             },
             {
@@ -189,7 +189,7 @@
                 "sn": 19,
                 "name": "Simple Line Follower",
                 "description": "Complete three steering branches to follow a short line section using supplied sensor zones.",
-                "template": "import machine\nimport time\nfrom octoliner import Octoliner\nfrom lineRobot import Robot\n\ni2c = machine.I2C(scl=machine.Pin(22), sda=machine.Pin(21), freq=100000)\noctoliner = Octoliner()\noctoliner.begin(i2c)\noctoliner.set_sensitivity(243)\nrobot = Robot()\n\nthreshold = 700\nspeed = 15\nturn_speed = 3\nleft_speed = speed\nright_speed = speed\nlost_samples = 0\nlost_limit = 15\n\nwhile True:\n    sensor_data = octoliner.analog_read_all()\n    left_scout = max(sensor_data[5], sensor_data[6], sensor_data[7])\n    center_scout = max(sensor_data[3], sensor_data[4])\n    right_scout = max(sensor_data[0], sensor_data[1], sensor_data[2])\n\n    if center_scout > threshold:\n        left_speed, right_speed = 0, 0  # TODO: drive straight\n        lost_samples = 0\n    elif left_scout > threshold:\n        left_speed, right_speed = 0, 0  # TODO: steer left\n        lost_samples = 0\n    elif right_scout > threshold:\n        left_speed, right_speed = 0, 0  # TODO: steer right\n        lost_samples = 0\n    else:\n        lost_samples += 1\n        if lost_samples >= lost_limit:\n            robot.stop()\n            print(\"Line lost. Stop and check the starting position.\")\n            break\n\n    robot.run_motors_speed(left_speed, right_speed)\n    time.sleep(0.02)\n",
+                "template": "import machine\nimport time\nfrom octoliner import Octoliner\nfrom lineRobot import Robot\n\ni2c = machine.I2C(scl=machine.Pin(22), sda=machine.Pin(21), freq=100000)\noctoliner = Octoliner()\noctoliner.begin(i2c)\noctoliner.set_sensitivity(243)\nrobot = Robot()\n\nthreshold = 700\nspeed = 15\nturn_speed = 3\nleft_speed = speed\nright_speed = speed\nlost_samples = 0\nlost_limit = 15\n\nwhile True:\n    sensor_data = octoliner.analog_read_all()\n    left_scout = max(sensor_data[5], sensor_data[6], sensor_data[7])\n    center_scout = max(sensor_data[3], sensor_data[4])\n    right_scout = max(sensor_data[0], sensor_data[1], sensor_data[2])\n\n    if center_scout > threshold:\n        left_speed, right_speed = 0, 0  # TODO: drive straight\n        lost_samples = 0\n    elif left_scout > threshold:\n        left_speed, right_speed = 0, 0  # TODO: steer left\n        lost_samples = 0\n    elif right_scout > threshold:\n        left_speed, right_speed = 0, 0  # TODO: steer right\n        lost_samples = 0\n    else:\n        lost_samples += 1\n        if lost_samples >= lost_limit:\n            robot.stop()\n            print(\"Line lost. Stop and check the starting position.\")\n            break\n\n    if left_speed == 0 and right_speed == 0:\n        robot.stop()\n        print(\"Complete the steering branch before running.\")\n        break\n    robot.run_motors_speed(left_speed, right_speed)\n    time.sleep(0.02)\n",
                 "executionMode": "simulation-or-lab"
             },
             {
@@ -198,7 +198,7 @@
                 "sn": 20,
                 "name": "Upgrading Vision (Logical Operators)",
                 "description": "Use or/and to combine sensor zones, reduce blind spots, and detect intersections.",
-                "template": "import machine\nimport time\nfrom octoliner import Octoliner\nfrom lineRobot import Robot\n\n# Initialize Hardware\ni2c = machine.I2C(scl=machine.Pin(22), sda=machine.Pin(21), freq=100000)\noctoliner = Octoliner()\noctoliner.begin(i2c)\noctoliner.set_sensitivity() # Try different values (0-255)\n\nrobot = Robot()\n\n# 1. Define your variables\nthreshold = \nspeed = 30\nturn_speed = 3 # Use motor speeds to steer\n\n# Create an infinite loop\nwhile True:\n    # 2. Read sensor data (sensors 0-7)\n    # center: 3, 4 | right: 0, 1, 2 | left: 5, 6, 7\n\n    # 3. Use if/elif/else to steer the rover\n    # Logic for following the line\n\n    # 4. Handle 'line lost' condition\n    # For example: move forward at minimal speed\n\n    # Tiny delay for stability\n    time.sleep(0.01)\n",
+                "template": "import machine\nimport time\nfrom octoliner import Octoliner\nfrom lineRobot import Robot\n\n# Initialize Hardware\ni2c = machine.I2C(scl=machine.Pin(22), sda=machine.Pin(21), freq=100000)\noctoliner = Octoliner()\noctoliner.begin(i2c)\noctoliner.set_sensitivity(245) # Try different values (0-255)\n\nrobot = Robot()\n\n# 1. Define your variables\nthreshold = 700\nspeed = 30\nturn_speed = 3 # Use motor speeds to steer\n\n# Create an infinite loop\nlost_samples = 0\nwhile True:\n    # TODO: Stop and exit after 15 consecutive samples with no line.\n    # 2. Read sensor data (sensors 0-7)\n    # center: 3, 4 | right: 0, 1, 2 | left: 5, 6, 7\n\n    # 3. Use if/elif/else to steer the rover\n    # Logic for following the line\n\n    # 4. Handle 'line lost' condition\n    robot.stop()\n    break  # TODO: Move these two lines into the line-loss branch\n\n    # Tiny delay for stability\n    time.sleep(0.01)\n",
                 "executionMode": "simulation-or-lab"
             }
         ]
@@ -215,7 +215,7 @@
                 "sn": 21,
                 "name": "Python Lists & Waypoints",
                 "description": "Use a list and a for loop to navigate a multi-waypoint route.",
-                "template": "from lineRobot import Robot\nimport time\n\nrobot = Robot()\n\n# Create your list \n\n# Find the length of the list\ntotal_waypoints = 0 # Replace 0 with the len() function\n\n# Print the report\nprint(\"Mission Control, I have received\", total_waypoints, \"waypoints.\")\n\n# Create your for loop here to execute the route\n",
+                "template": "from lineRobot import Robot\nimport time\n\nrobot = Robot()\n\n# Create your list\n\n# Find the length of the list\ntotal_waypoints = 0 # Replace 0 with the len() function\n\n# Print the report\nprint(\"Mission Control, I have received\", total_waypoints, \"waypoints.\")\n\n# Create your for loop here to execute the route\n",
                 "executionMode": "simulation-or-lab"
             },
             {
@@ -224,7 +224,7 @@
                 "sn": 22,
                 "name": "Telemetry Report",
                 "description": "Measure movement duration with time.time() and broadcast a STATUS report.",
-                "template": "from lineRobot import Robot\nimport time\n\nrobot = Robot()\n\n# Set up your variables and start the stopwatch\n\n# Move the robot\n\n# Stop the stopwatch, calculate duration and speed\n\n# Print the formatted telemetry string\nprint(f\"STATUS:...\")",
+                "template": "from lineRobot import Robot\nimport time\n\nrobot = Robot()\n\n# Set up your variables and start the stopwatch\n\n# Move the robot\n\n# Stop the stopwatch, calculate duration and speed\n\n# Print the formatted telemetry string\nprint(f\"STATUS:...\")\n",
                 "executionMode": "simulation-and-lab"
             },
             {
@@ -233,7 +233,7 @@
                 "sn": 23,
                 "name": "Color Sensor Basics",
                 "description": "Initialize the tcs3472 sensor and scan a straight track, printing raw RGB values.",
-                "template": "from lineRobot import Robot\nimport machine\nfrom tcs3472 import tcs3472\nimport time\n\nrobot = Robot()\n\n# Initialize the I2C bus and the color sensor\nbus =\ncolor_sensor =\n\n# Create your scanning loop for \n    #Read and print RGB values\n    \n    # Move forward\n\nprint(\"Linear scan complete.\")",
+                "template": "from lineRobot import Robot\nimport machine\nfrom tcs3472 import tcs3472\nimport time\n\nrobot = Robot()\n\n# Initialize the I2C bus and the color sensor\nbus = None  # TODO: Initialize before scanning\ncolor_sensor = None  # TODO: Initialize before scanning\n\n# TODO: Create a loop for six readings\n    #Read and print RGB values\n\n    # Move forward\n\nprint(\"Linear scan complete.\")\n",
                 "executionMode": "simulation-and-lab"
             },
             {
@@ -242,7 +242,7 @@
                 "sn": 24,
                 "name": "Color Classification",
                 "description": "Build detect_color_name() using RGB ratio normalization and if/elif classification.",
-                "template": "from lineRobot import Robot\nimport machine\nfrom tcs3472 import tcs3472\nimport time\n\nrobot = Robot()\nbus = machine.I2C(sda=machine.Pin(21), scl=machine.Pin(22))\ncolor_sensor = \n\n# --- YOUR CUSTOM FUNCTION ---\ndef detect_color_name(r, g, b):\n    # 1. Calculate the total light\n    total = ___ + ___ + ___\n    \n    # Anti-crash protection (division by zero)\n    if total == 0:\n        return \"Unknown\"\n        \n    # 2. Calculate the ratios (Normalization)\n    r_ratio = ___ / ___\n    g_ratio = ___ / ___\n    b_ratio = ___ / ___\n    \n    # 3. Use logic to find the dominant color\n    # Hint: Remember the warning about the test-track background!\n    if r_ratio > ___ :\n        return \"Red\"\n    elif ___ > ___ :\n        return \"Green\"\n    else:\n        return \"Floor\"\n\n# --- YOUR SCANNER PROGRAM ---\nprint(\"Starting smart scan...\")\n\n# TODO: Add your range(6) loop from Mission 4.3 here!\n\nprint(\"Smart scan complete.\")",
+                "template": "from lineRobot import Robot\nimport machine\nfrom tcs3472 import tcs3472\nimport time\n\nrobot = Robot()\nbus = machine.I2C(sda=machine.Pin(21), scl=machine.Pin(22))\ncolor_sensor = None  # TODO: Initialize before scanning\n\n# --- YOUR CUSTOM FUNCTION ---\ndef detect_color_name(r, g, b):\n    # TODO: Sum RGB, handle zero, then compare normalized channels.\n    # Return the color name or \"Floor\" for the background.\n    return \"Unknown\"\n\n# --- YOUR SCANNER PROGRAM ---\nprint(\"Starting smart scan...\")\n\n# TODO: Add your range(6) loop from Mission 4.3 here!\n\nprint(\"Smart scan complete.\")\n",
                 "executionMode": "simulation-and-lab"
             },
             {
@@ -251,7 +251,7 @@
                 "sn": 25,
                 "name": "Multiple Sensors",
                 "description": "Merge line following and color sensing: LED on for Green, stop on Blue.",
-                "template": "from lineRobot import Robot\nfrom octoliner import Octoliner\nfrom tcs3472 import tcs3472\nimport machine\nimport time\n\nrobot = Robot()\nbus = machine.I2C(sda=machine.Pin(21), scl=machine.Pin(22))\n\noctoliner = Octoliner()\noctoliner.begin(bus)\noctoliner.set_sensitivity(245) # Maybe you need change sensitivity\n\ncolor_sensor = tcs3472(bus)\n\nled = machine.Pin(15, machine.Pin.OUT)\nled.value(0)\n\n\n# Custom function from Mission 4.4\ndef detect_color_name(r, g, b):\n\n\nthreshold = 700\nspeed = 30\nturn_speed = 3\n\nlast_color = \"Floor\"\n\nprint(\"Goal: LED on GREEN, Stop on BLUE.\")\n\nwhile True:\n    # Read r, g, b and call your function\n   \n    # Implement if-else logic for colors\n    if current_color != last_color:\n        # Check for green color\n        if current_color == :\n            \n        # Check for blue color\n        elif :\n            # Stop and break\n\n        # For \"Floor\" color turn off the led\n        elif :\n\n    last_color = current_color\n\n    # Octoliner if-else  logic from Module 3\n    sensor_data = octoliner.analog_read_all()\n   \n    # Print color changes and LED actions; pause 0.02 s between iterations.\n",
+                "template": "from lineRobot import Robot\nfrom octoliner import Octoliner\nfrom tcs3472 import tcs3472\nimport machine\nimport time\n\nrobot = Robot()\nbus = machine.I2C(sda=machine.Pin(21), scl=machine.Pin(22))\n\noctoliner = Octoliner()\noctoliner.begin(bus)\noctoliner.set_sensitivity(245) # Maybe you need change sensitivity\n\ncolor_sensor = tcs3472(bus)\n\nled = machine.Pin(15, machine.Pin.OUT)\nled.value(0)\n\n\n# Custom function from Mission 4.4\ndef detect_color_name(r, g, b):\n    # TODO: Adapt your classifier from the previous mission.\n    return \"Floor\"\n\nlast_color = \"Floor\"\nthreshold = 700\nspeed = 30\nturn_speed = 3\n\nlost_samples = 0\nwhile True:\n    # TODO: Stop and exit after 15 consecutive samples with no line.\n    # TODO: Read RGB and detect a change from last_color.\n    # TODO: Green turns the LED on, Floor turns it off. Stop on Blue.\n    # TODO: Print changes and LED actions, follow the line and sleep 0.01 s.\n    robot.stop()\n    break  # Move stop and break into your Blue branch.\n",
                 "executionMode": "simulation-and-lab"
             },
             {
@@ -260,7 +260,7 @@
                 "sn": 26,
                 "name": "Post-Mission Data Logging",
                 "description": "Drive silently for 30 seconds, log color anomalies to a list, then print a formatted report.",
-                "template": "from lineRobot import Robot\nfrom octoliner import Octoliner\nfrom tcs3472 import tcs3472\nimport machine\nimport time\n\nrobot = Robot()\nbus = machine.I2C(sda=machine.Pin(21), scl=machine.Pin(22))\n\noctoliner = Octoliner()\noctoliner.begin(bus)\noctoliner.set_sensitivity(245)\n\ncolor_sensor = tcs3472(bus)\n\n# Сustom color detection function\ndef detect_color_name(r, g, b):\n\n# Setup mission variables\nthreshold = 700\nspeed = 30\nturn_speed = 3\n\nlast_color = \"Floor\"\nanomaly_log # Create list to store mission data\nmission_duration = 30\nstart_time = time.time()\n\nprint(\"Mission Start!\")\n\nwhile True:\n    # Check mission timer\n    if elapsed_time > :\n        # Stop and break\n         \n    # Color Sensing and Logging\n    \n    # Log anomaly if color changes and it's not \"Floor\"\n    if current_color != last_color and current_color != \"Floor\":\n        # Append [name, r, g, b] to the log\n\n    last_color = current_color\n\n    # Line Following Logic\n    \n# Final Report\nprint(\"========\")\nprint(\" Transmitting mission report to Earth\")\nprint(\"========\")\n\n# Print Mission Duration in sec and Total anomalies recorded\n\n# Use a loop to print every anomaly from the list\n\nprint(\"========\")\nprint(\"End of transmission\")",
+                "template": "from lineRobot import Robot\nfrom octoliner import Octoliner\nfrom tcs3472 import tcs3472\nimport machine\nimport time\n\nrobot = Robot()\nbus = machine.I2C(sda=machine.Pin(21), scl=machine.Pin(22))\n\noctoliner = Octoliner()\noctoliner.begin(bus)\noctoliner.set_sensitivity(245)\n\ncolor_sensor = tcs3472(bus)\n\n# \u0421ustom color detection function\ndef detect_color_name(r, g, b):\n    # TODO: Adapt your classifier from the previous mission.\n    return \"Floor\"\n\nthreshold = 700\nspeed = 30\nturn_speed = 3\nlast_color = \"Floor\"\nanomaly_log = []\nmission_duration = 30\nstart_time = time.time()\n\nlost_samples = 0\nwhile True:\n    # TODO: Stop and exit after 15 consecutive samples with no line.\n    # TODO: Stop at mission_duration and exit the loop.\n    # TODO: Read and classify RGB. Log [name, r, g, b] once per new non-floor color.\n    # TODO: Update last_color and follow the line.\n    robot.stop()\n    break  # Move stop and break into your timeout branch.\n\n# TODO: Print elapsed seconds, anomaly count and each entry in anomaly_log.\n",
                 "executionMode": "simulation-and-lab"
             }
         ]
@@ -277,7 +277,7 @@
                 "sn": 27,
                 "name": "Concept of Error",
                 "description": "Build a diagnostic sweep function to read and print line position Error values using track_line().",
-                "template": "import machine\nimport time\nfrom lineRobot import Robot\nfrom octoliner import Octoliner\n\n# Pre-written Diagnostic Protocol\ndef diagnostic_sweep(speed_left, speed_right):\n    print(\"Starting sweep...\")\n    for i in range(5):\n        robot.run_motors_speed(speed_left, speed_right)\n        time.sleep(0.1)\n        robot.stop()\n        \n        # TODO: Read the line position using track_line() and print the Error variable to the terminal\n        \n        time.sleep(0.4)\n        \n    print(\"Returning to center...\")\n    robot.run_motors_speed(-speed_left, -speed_right)\n    time.sleep(0.4)\n    robot.stop()\n    print(\"Sweep complete.\")\n\n# Setup\nrobot = Robot()\ni2c = machine.I2C(scl=machine.Pin(22), sda=machine.Pin(21), freq=100000)\noctoliner = Octoliner()\noctoliner.begin(i2c)\noctoliner.set_sensitivity(245)\n\n# Mission Sequence (Call the function, move, call again)\n",
+                "template": "import machine\nimport time\nfrom lineRobot import Robot\nfrom octoliner import Octoliner\n\n# Pre-written Diagnostic Protocol\ndef diagnostic_sweep(speed_left, speed_right):\n    print(\"Starting sweep...\")\n    for i in range(5):\n        robot.run_motors_speed(speed_left, speed_right)\n        time.sleep(0.1)\n        robot.stop()\n\n        # TODO: Read the line position using track_line() and print the Error variable to the terminal\n\n        time.sleep(0.4)\n\n    print(\"Returning to center...\")\n    robot.run_motors_speed(-speed_left, -speed_right)\n    time.sleep(0.4)\n    robot.stop()\n    print(\"Sweep complete.\")\n\n# Setup\nrobot = Robot()\ni2c = machine.I2C(scl=machine.Pin(22), sda=machine.Pin(21), freq=100000)\noctoliner = Octoliner()\noctoliner.begin(i2c)\noctoliner.set_sensitivity(245)\n\n# Mission Sequence (Call the function, move, call again)\n",
                 "executionMode": "simulation-or-lab"
             },
             {
@@ -286,7 +286,7 @@
                 "sn": 28,
                 "name": "Upgraded Relay Controller",
                 "description": "Build a three-way relay controller with failsafe detection using max(sensor_array) < 700.",
-                "template": "import machine\nimport time\nfrom lineRobot import Robot\nfrom octoliner import Octoliner\n\nrobot = Robot()\ni2c = machine.I2C(scl=machine.Pin(22), sda=machine.Pin(21), freq=100000)\noctoliner = Octoliner()\noctoliner.begin(i2c)\n\noctoliner.set_sensitivity(245) # Maybe you will need to adjust the value \n\n\nwhile True:\n    sensor_array = \n    #print(sensor_array) \n    position = \n\n    # Failsafe Check - if no sensor detects line\n    # TODO: Write an if statement using max() to check if the value is less than 700\n    if :\n        # Print a warning, stop the robot, and break the loop\n   \n    else:\n        # TODO: Use if/elif/else to steer based on the 'position' variable\n\n    time.sleep(0.01)",
+                "template": "import machine\nimport time\nfrom lineRobot import Robot\nfrom octoliner import Octoliner\n\nrobot = Robot()\ni2c = machine.I2C(scl=machine.Pin(22), sda=machine.Pin(21), freq=100000)\noctoliner = Octoliner()\noctoliner.begin(i2c)\n\noctoliner.set_sensitivity(245) # Starting setting for this exercise\n\n\nlost_readings = 0\nwhile True:\n    sensor_array = octoliner.analog_read_all()\n    time.sleep(0.01)\n    #print(sensor_array)\n    position = 0  # TODO\n\n    # Failsafe Check - if no sensor detects line\n    if max(sensor_array) < 700:\n        lost_readings += 1\n        if lost_readings < 5:\n            time.sleep(0.01)\n            continue\n        robot.stop()\n        print(\"Line lost.\")\n        break\n\n    else:\n        lost_readings = 0\n        # TODO: Use if/elif/else to steer based on the 'position' variable\n        # Replace this stop and break with your motor command.\n        robot.stop()\n        break\n    time.sleep(0.01)\n",
                 "executionMode": "simulation-or-lab"
             },
             {
@@ -295,7 +295,7 @@
                 "sn": 29,
                 "name": "Proportional Control",
                 "description": "Implement a P-controller using base_speed, kp, and proportional steering calculations.",
-                "template": "import machine\nimport time\nfrom lineRobot import Robot\nfrom octoliner import Octoliner\n\nrobot = Robot()\ni2c = machine.I2C(scl=machine.Pin(22), sda=machine.Pin(21), freq=100000)\noctoliner = Octoliner()\noctoliner.begin(i2c)\n\noctoliner.set_sensitivity(245) # Maybe you will need to adjust the value \n\n# 1. Control Variables\nbase_speed = \nkp = \n\nprint(\"Starting Proportional Controller...\")\n\nwhile True:\n    sensor_array = \n    # print(sensor_array)\n    position = \n\n    # 2. Strict Failsafe Check from previous mission\n    if :\n        # Print a warning, stop the robot, and break the loop\n        \n    else:\n        # 3. P-Controller Math: Calculate P (kp * position)\n        P = \n        \n        # TODO: Calculate left_speed and right_speed (use int()!) and send it to motors\n        left_speed = \n        right_speed =    \n\n    time.sleep(0.01)",
+                "template": "import machine\nimport time\nfrom lineRobot import Robot\nfrom octoliner import Octoliner\n\nrobot = Robot()\ni2c = machine.I2C(scl=machine.Pin(22), sda=machine.Pin(21), freq=100000)\noctoliner = Octoliner()\noctoliner.begin(i2c)\n\noctoliner.set_sensitivity(245) # Maybe you will need to adjust the value\n\n# 1. Control Variables\nbase_speed = 0  # TODO\nkp = 0  # TODO\n\nprint(\"Starting Proportional Controller...\")\n\nwhile True:\n    sensor_array = octoliner.analog_read_all()\n    time.sleep(0.01)\n    # print(sensor_array)\n    position = 0  # TODO\n\n    # 2. Strict Failsafe Check from previous mission\n    if max(sensor_array) < 700:\n        robot.stop()\n        print(\"Line lost.\")\n        break\n\n    else:\n        # 3. P-Controller Math: Calculate P (kp * position)\n        P = 0  # TODO\n\n        # TODO: Calculate left_speed and right_speed (use int()!) and send it to motors\n        left_speed = 0  # TODO\n        right_speed = 0  # TODO\n        # Replace this stop and break with your motor command.\n        robot.stop()\n        break\n    time.sleep(0.01)\n",
                 "executionMode": "simulation-or-lab"
             },
             {
@@ -304,7 +304,7 @@
                 "sn": 31,
                 "name": "Adaptive Speed",
                 "description": "Implement adaptive controller",
-                "template": "import machine\nimport time\nfrom lineRobot import Robot\nfrom octoliner import Octoliner\n\nrobot = Robot()\ni2c = machine.I2C(scl=machine.Pin(22), sda=machine.Pin(21), freq=100000)\noctoliner = Octoliner()\noctoliner.begin(i2c)\n\noctoliner.set_sensitivity(245) # Maybe you will need to adjust the value \n\n# 1. Control Variables\nkp = \nmax_speed = \nbraking_force = \n\nprint(\"Starting Adaptive Speed Controller...\")\n\nwhile True:\n    sensor_array = \n    position = \n\n    # 2. Strict Failsafe\n    if :\n        # Print a warning, stop the robot, and break the loop\n        \n    else:\n        # 3. Adaptive Math\n        # TODO: Calculate dynamic_speed using max_speed, braking_force, and abs(position)\n        dynamic_speed = \n\n        # 4. P-Controller Math\n        # TODO: Calculate P using kp and position\n        P = \n        \n        # TODO: Calculate left_speed and right_speed using dynamic_speed instead of a base speed and send to motors\n        left_speed = \n        right_speed =        \n\n    time.sleep(0.01)",
+                "template": "import machine\nimport time\nfrom lineRobot import Robot\nfrom octoliner import Octoliner\n\nrobot = Robot()\ni2c = machine.I2C(scl=machine.Pin(22), sda=machine.Pin(21), freq=100000)\noctoliner = Octoliner()\noctoliner.begin(i2c)\n\noctoliner.set_sensitivity(245) # Maybe you will need to adjust the value\n\n# 1. Control Variables\nkp = 0  # TODO\nloss_threshold = 500\nmax_speed = 0  # TODO\nbraking_force = 0  # TODO\n\nprint(\"Starting Adaptive Speed Controller...\")\n\nwhile True:\n    sensor_array = octoliner.analog_read_all()\n    time.sleep(0.01)\n    position = 0  # TODO\n\n    # 2. Stop on line loss\n    if max(sensor_array) < loss_threshold:\n        robot.stop()\n        print(\"Line lost.\")\n        break\n\n    else:\n        # 3. Adaptive Math\n        # TODO: Calculate dynamic_speed using max_speed, braking_force, and abs(position)\n        dynamic_speed = 0  # TODO\n\n        # 4. P-Controller Math\n        # TODO: Calculate P using kp and position\n        P = 0  # TODO\n\n        # TODO: Calculate left_speed and right_speed using dynamic_speed instead of a base speed and send to motors\n        left_speed = 0  # TODO\n        right_speed = 0  # TODO\n        # Replace this stop and break with your motor command.\n        robot.stop()\n        break\n    time.sleep(0.01)\n",
                 "executionMode": "simulation-and-lab"
             }
         ]

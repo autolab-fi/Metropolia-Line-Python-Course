@@ -5,11 +5,9 @@ task: electric_motors
 previous: sequential_navigation
 next: differential_drive
 ---
-
 # Mission 2.1 Electric Motors
 
-**Completion:** Pass **Verify on robot** to complete this activity and receive the Moodle grade. The simulator is available for practice.
-
+**Completion:** Pass **Verify on robot**. The simulator is available for practice.
 
 ## Objective
 Learn about electric motors, gearboxes, and how to manually turn them on and off to reach a specific target.
@@ -54,7 +52,7 @@ Until now, you used built-in functions that handled all the complex logic for yo
 ## Assignment
 Let's practice more with robot movement: write a program for the robot to reach a point on the map.
 
-However, you will not be able to use the built-in robot movement functions. The functions: `move_forward_distance`, `move_backward_distance`, `turn_left`, `turn_right`, `move_forward_seconds`, and `move_backward_seconds` will **not** work.
+However, you will not be able to use the built-in robot movement functions. The functions: `move_forward_distance`, `move_backward_distance`, `turn_left`, `turn_right`, `move_forward_seconds`, and `move_backward_seconds` are not allowed in this assignment.
 
 **Requirements:**
 1. Use `run_motors_speed(left_speed, right_speed)` to start moving towards the finish point.
@@ -63,9 +61,7 @@ However, you will not be able to use the built-in robot movement functions. The 
 
 The rover starts at **(30, 50) cm**, facing right. Stop within **10 cm** of the flag at **(115, 46) cm**. Coordinates are measured from the upper-left corner of the camera image: X increases rightward and Y downward. The same target is used in the simulator.
 
-*Hint: Run the code multiple times, adjusting the left and right motor values and `time.sleep()` duration until the robot stops at the target.*
-
-This exercise uses timed movement without encoder feedback in your program. Tune the motor values and duration separately in the simulator and on the physical robot. Motor differences are part of this experiment, so settings that work in one environment may need adjustment in the other. Change one value at a time and compare the result.
+*Hint: Tune the left and right motor settings until the rover drives towards the flag, then adjust `time.sleep()` until it stops on the target. The physical rover and simulator may need different settings because the motors and battery affect this timed movement.*
 
 ## Conclusion
 Congratulations! In this lesson, you learned about the structure of a simple electric motor. Electric motors are a fascinating area in robotics, with a wide variety of types, each having its own application. Next, we will look at how having two separate motors allows us to steer the robot!

@@ -1,5 +1,7 @@
 # Sandbox
 
+**Completion:** Sandbox is optional practice.
+
 ## Objective
 
 Here you can test different functions of the robot. The robot will execute your code for up to 20 seconds.
@@ -11,7 +13,7 @@ Here you can test different functions of the robot. The robot will execute your 
 This is a differential drive robot based on the ESP32 microcontroller and MicroPython.
 The robot is equipped with:
 
-* Two DC motors with encoders – JGB37-520 178.
+* Two DC motors with encoders - JGB37-520 178.
 * An 8-channel line sensor connected via the I2C interface.
 * Two white LEDs.
 * A TCS34725 color sensor.
@@ -95,9 +97,9 @@ for i in range(20):
 
 ## Useful Links
 
-* Source file for the `lineRobot` library – *[link](https://github.com/autolab-fi/micropython-lineRobot-firmware/blob/master/ports/esp32/docs/lineRobot.md)*
-* Source file for the TCS34725 library – *[link](https://github.com/autolab-fi/micropython-lineRobot-firmware/blob/master/ports/esp32/docs/color_sensor.md)*
-* Source file for the line sensor library – *[link](https://github.com/autolab-fi/micropython-lineRobot-firmware/blob/master/ports/esp32/docs/line_sensor.md)*
+* Source file for the `lineRobot` library - *[link](https://github.com/autolab-fi/micropython-lineRobot-firmware/blob/master/ports/esp32/docs/lineRobot.md)*
+* Source file for the TCS34725 library - *[link](https://github.com/autolab-fi/micropython-lineRobot-firmware/blob/master/ports/esp32/docs/color_sensor.md)*
+* Source file for the line sensor library - *[link](https://github.com/autolab-fi/micropython-lineRobot-firmware/blob/master/ports/esp32/docs/line_sensor.md)*
 
 ## Conclusion
 

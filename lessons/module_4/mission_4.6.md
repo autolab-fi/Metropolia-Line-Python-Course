@@ -8,6 +8,8 @@ next: concept_of_error
 
 # Mission 4.6 Post-Mission Report
 
+**Completion:** Pass **Verify on robot**. The simulator is available for practice.
+
 Starting settings for this exercise: `sensitivity = 245`, `threshold = 700`, `speed = 30`, `turn_speed = 3`, `mission_duration = 30`.
 Sensitivity is the Octoliner setup value (0–255); the detection threshold is a separate value applied to analog readings. Check the readings if lighting or sensor position changes.
 
@@ -63,6 +65,8 @@ while True:
 ```
 
 ## Assignment
+
+For safety, keep the last steering command during a brief gap. If all eight readings stay at or below the threshold for 15 consecutive samples, stop both motors and exit the loop.
 Upgrade your code from Mission 4.5. Remove the "show-off" features (LEDs and stopping on Blue) and replace them with a robust, time-based data-logging system.
 
 Your rover must drive autonomously for exactly **30 seconds**, memorize all color anomalies in its RAM, and print a formatted summary report when the time is up.

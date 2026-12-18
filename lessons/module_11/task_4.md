@@ -3,9 +3,11 @@ index: 38
 module: module_11
 task: adaptive_racing
 previous: visual_telemetry
-next: 
+next:
 ---
 # Task 4 Adaptive Racing
+
+**Completion:** Pass **Verify on robot**. The simulator is available for practice.
 
 Starting settings for this exercise: `sensitivity = 245`, `max_speed = 40`, `kp = 25`, `braking_force = 20`.
 Sensitivity is the Octoliner setup value (0–255); the detection threshold is a separate value applied to analog readings. Check the readings if lighting or sensor position changes.

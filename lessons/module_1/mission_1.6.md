@@ -2,7 +2,7 @@
 index: 6
 module: module_1
 task: maneuvering
-previous: python_variables_&_commands
+previous: python_variables_commands
 next: sequential_navigation
 ---
 
@@ -31,8 +31,8 @@ Below, the image represents the possible directions of the robot's movement.
 
 ### 1. Standard Turns (90 Degrees)
 For simple navigation, like a maze or a city grid, we usually turn exactly 90 degrees.
-* **`robot.turn_right()`** — Turns the robot 90 degrees to the right.
-* **`robot.turn_left()`** — Turns the robot 90 degrees to the left.
+* **`robot.turn_right()`** - Turns the robot 90 degrees to the right.
+* **`robot.turn_left()`** - Turns the robot 90 degrees to the left.
 
 As you can see, the turning functions don't require any parameters. It's sufficient to call them, and the robot will turn in place in the desired direction.
 
@@ -40,8 +40,8 @@ As you can see, the turning functions don't require any parameters. It's suffici
 Real-world paths are rarely perfect squares. Sometimes you need to turn just a little bit, or make a U-turn.
 To do this, you can pass a **parameter** (an integer or float) to the turn functions.
 
-* **`robot.turn_right_angle(degrees)`** — Turns right by the specified angle.
-* **`robot.turn_left_angle(degrees)`** — Turns left by the specified angle.
+* **`robot.turn_right_angle(degrees)`** - Turns right by the specified angle.
+* **`robot.turn_left_angle(degrees)`** - Turns left by the specified angle.
 
 ### 3. Using Variables for Turns
 Remember the variables from the last mission? You can use them here too! This makes your code readable and easy to change.
@@ -53,9 +53,12 @@ robot.turn_left_angle(turn_angle)
 
 ## Assignment
 
-It's time to test the steering mechanism. You need to perform a sequence of maneuvers using both standard commands and variables.
-Write code for the robot to **turn right, then turn left, and finally turn left again for 145 degree**.
+Keep the rover in place and make these three turns in order.
 
-## Conclusion
+1. Turn right by 90° using the standard right turn.
+2. Turn left by 90° using the standard left turn. The rover should face its original direction again.
+3. Store **145** in a variable and pass that variable to `turn_left_angle()` for the final left turn.
 
-Congratulations! Now you can move the robot in any directions! This skill will prove very useful for you in the next lesson.
+## Check your work
+
+Watch the direction after each turn. The final heading should be 145° to the left of the original heading. In the next activity you will combine turns with straight segments.

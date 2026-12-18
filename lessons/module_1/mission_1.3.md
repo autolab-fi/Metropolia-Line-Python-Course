@@ -8,6 +8,8 @@ next: directional_movement
 
 # Mission 1.3 License to drive
 
+**Completion:** Pass **Verify on robot**. The simulator is available for practice.
+
 ## Objective
 
 Understand the structure of a Python robotics program and write your own code to control the robot.
@@ -40,12 +42,12 @@ Notice the structure:
 * **`move_forward_seconds`**: The command (Function).
 * **`(3)`**: The **Parameter**.
 
-**Parameters** are the specific details of the command. In this case, `3` tells the function *how long* to move. 
+In this example, `3` tells the method how long to drive forward, in seconds.
 
 ## Assignment
 
 It is time to drive on your own!
-Write a program for the robot to make it drive straight for 5 seconds. You can refer back to the previous lesson to recall how to set the robot in motion. Good luck!
+Write a complete program that drives the robot forward for **5 seconds**. The earlier three-second example shows how the command works. Practise in the simulator, then select **Verify on robot** for credit.
 
 ## Conclusion
 
