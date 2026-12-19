@@ -10,7 +10,7 @@ next: sandbox
 
 **Completion:** Pass **Verify on robot**. The simulator is available for practice.
 
-Starting settings for this exercise: `sensitivity = 245`, `max_speed = 40`, `kp = 25`, `braking_force = 20`, `loss_threshold = 500`.
+Starting settings for this exercise: `sensitivity = 245`, `max_speed = 30`, `kp = 20`, `braking_force = 10`, `loss_threshold = 500`.
 Sensitivity is the Octoliner setup value (0–255); the detection threshold is a separate value applied to analog readings. Check the readings if lighting or sensor position changes.
 
 ## Objective
@@ -47,9 +47,9 @@ Upgrade your P-Controller to the ultimate Adaptive Speed Controller!
 
 **Requirements:**
 1. **Setup:** Use your code from Mission 5.3.
-2. **Control Variables:** Remove `base_speed`, set `kp = 25`, and create two new variables before the loop:
-   * `max_speed = 40`
-   * `braking_force = 20`
+2. **Control Variables:** Remove `base_speed`, set `kp = 20`, and create two new variables before the loop:
+   * `max_speed = 30`
+   * `braking_force = 10`
 3. **Adaptive Math:** Inside the loop, before calculating `P`:
    * Calculate `dynamic_speed` using the formula with `abs(position)`.
 4. **The P-Controller:**

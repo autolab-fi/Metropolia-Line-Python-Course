@@ -2963,10 +2963,10 @@
       "checker_source_ref": "https://raw.githubusercontent.com/autolab-fi/Metropolia-Line-Python-Course/main/verifications/module_5.py"
     },
     "adaptive_speed": {
-      "assignment_full_text": "---\nindex: 31\nmodule: module_5\ntask: adaptive_speed\nprevious: proportional_control\nnext: art_of_debugging\n---\n\n# Mission 5.4 Adaptive Speed \n\n**Completion:** Pass **Verify on robot** to complete this activity and receive the Moodle grade. The simulator is available for practice.\n\n\nStarting settings for this exercise: `sensitivity = 245`, `max_speed = 40`, `kp = 25`, `braking_force = 20`, `loss_threshold = 500`.\nSensitivity is the Octoliner setup value (0–255); the detection threshold is a separate value applied to analog readings. Check the readings if lighting or sensor position changes.\n\n## Objective\nMake the rover race-ready by implementing an Adaptive Speed algorithm that automatically slows down before corners using the `abs()` function.\n\n![Advanced](https://img.shields.io/badge/Difficulty-Advanced-red)\n\n## Introduction\nYour Proportional Controller is stable, but it has a flaw: it drives at a constant `base_speed`. \nIf you set the speed to `30`, the robot easily navigates sharp corners, but crawls agonizingly slowly on straightaways. If you increase the speed to `80`, it flies down the straights but crashes on the first sharp turn because it's going too fast to steer!\n\nThink about real racing drivers. They don't press the gas pedal identically the whole track. They accelerate on the straights and hit the brakes *before* entering a turn. Today, we will teach your rover to do exactly that.\n\n## Theory\n### 1. Absolute Error (`abs`)\nTo know *when* to brake, the robot needs to know if it's approaching a turn. \nOur Error ranges from `-1.0` to `1.0`. We don't care if the turn is left or right; we only care about the *size* of the Error. \n\nPython has a built-in function called `abs()` (Absolute Value) that removes the minus sign:\n* `abs(-0.8)` becomes `0.8`\n* `abs(0.0)` stays `0.0`\n\n### 2. The Adaptive Speed Formula\nInstead of a fixed `base_speed`, we will calculate a `dynamic_speed` every single loop using this formula:\n`dynamic_speed = max_speed - (braking_force * abs(position))`\n\n* On a straight line (`position = 0.0`), the robot drives at the full `max_speed`.\n* On a sharp turn (e.g., `position = 1.0`), the robot subtracts the full `braking_force` from its speed, safely slowing down to execute the turn!\n\n## Assignment\nUpgrade your P-Controller to the ultimate Adaptive Speed Controller!\n\n**Requirements:**\n1. **Setup:** Use your code from Mission 5.3.\n2. **Control Variables:** Remove `base_speed`, set `kp = 25`, and create two new variables before the loop:\n   * `max_speed = 40`\n   * `braking_force = 20`\n3. **Adaptive Math:** Inside the loop, before calculating `P`:\n   * Calculate `dynamic_speed` using the formula with `abs(position)`.\n4. **The P-Controller:**\n   * Calculate `P` as usual (`kp * position`).\n   * Calculate `left_speed` and `right_speed` using your new `dynamic_speed` instead of a fixed base speed. Don't forget to use `int()`!\n5. **Execute:** Send the speeds to the motors. Watch your robot accelerate on the straights, dynamically brake for the corners, and **complete one full lap!**\n\n**Verification:** Start with sensitivity `245`, a `0.01` second pause after reading the sensor array, and a `0.01` second pause at the end of the loop. Keep a `max(sensor_array) < loss_threshold` stop-and-break failsafe. Start with `loss_threshold = 500`; this is a separate line-loss threshold, not a steering threshold. Calibrate it from readings on the actual surface: it must be above the maximum background reading and below the weakest maximum reading while on the line. A lower threshold avoids false stops only if it still distinguishes the background. The checker accepts calibrated literal thresholds and named constants; it does not require exactly 700. The robot starts on the line facing right. The physical check lasts about `60` seconds and requires all three checkpoints in order; the simulator ends after that route is complete.\n\n**The Tuning Challenge (Optional):**\nAfter completing a lap, change one parameter at a time and compare the result:\n* Increase or decrease `kp` slightly and observe steering corrections.\n* Change `braking_force` and compare the speed on straights and corners.\n* Increase `max_speed` in small steps only after the current setup reliably completes the route.\n\nRetain the line-loss failsafe for every experiment.\n\n## Conclusion\nYou have built a controller that adjusts its speed using the measured line error. Compare its lap with the fixed-speed controller from Mission 5.3 and change one parameter at a time when tuning.\n",
-      "assignment_summary": "--- index: 31 module: module_5 task: adaptive_speed previous: proportional_control next: art_of_debugging --- # Mission 5.4 Adaptive Speed **Completion:** Pass **Verify on robot** to complete this activity and receive the Moodle grade. The simulator is available for practice. Starting settings for this exercise: `sensitivity = 245`, `max_speed = 40`, `kp = 25`, `braking_force = 20`, `loss_threshold = 500`. Sensitivity is the Octoliner setup value (0–255); the detection threshold is a separate value applied to analog readings. Check the readings if lighting or sensor position changes. ## Objective Make the rover race-ready by implementing an Adaptive Speed algorithm that automatically slows down before corners using the `abs()` function. ![Advanced](https://img.shields.io/badge/Difficulty-Advanced-red) ## Introduction Your Proportional Controller is stable, but it has a flaw: it drives at a constant `base_speed`. If you set the speed to `30`, the robot easily navigates sharp corners, but crawls agonizingly slowly on straightaways. If you increase the speed to `80`, it flies down the straights but crashes on the first sharp turn because it's going too fast to steer! Think about real racing drivers. They don't press the gas pedal identically the whole track. They accelerate on the straights and hit the brakes *before* entering a turn. Today, we will teach your rover to do exactly that. ## Theory ### 1. Absolute Error (`abs`) To know *when* to brake, the robot needs to know if it's approaching a turn. Our Error ranges from `-1.0` to `1.0`. We don't care if the turn is left or right; we only care about the *size* of the Error. Python has a built-in function called `abs()` (Absolute Value) that removes the minus sign: * `abs(-0.8)` becomes `0.8` * `abs(0.0)` stays `0.0` ### 2. The Adaptive Speed Formula Instead of a fixed `base_speed`, we will calculate a `dynamic_speed` every single loop using this formula: `dynamic_speed = max_speed - (braking_force * abs(position))` * ",
-      "reference_solution_text": "import machine\nimport time\nfrom lineRobot import Robot\nfrom octoliner import Octoliner\n\nrobot = Robot()\ni2c = machine.I2C(scl=machine.Pin(22), sda=machine.Pin(21), freq=100000)\noctoliner = Octoliner()\noctoliner.begin(i2c)\n\noctoliner.set_sensitivity(245)\n\nkp = 25\nmax_speed = 40\nbraking_force = 20\nloss_threshold = 500\n\nprint(\"Starting Adaptive Speed Controller...\")\n\nwhile True:\n    sensor_array = octoliner.analog_read_all()\n    time.sleep(0.01)\n    position = octoliner.track_line()\n\n    # Failsafe Check\n    if max(sensor_array) < loss_threshold:\n        print(\"CRITICAL: Line lost! Emergency Stop.\")\n        robot.stop()\n        break\n    else:\n        # Calculate Adaptive Speed\n        dynamic_speed = max_speed - (braking_force * abs(position))\n\n        # Calculate P-Controller Power\n        P = kp * position\n\n        # Apply Power to Dynamic Speed\n        left_speed = int(dynamic_speed + P)\n        right_speed = int(dynamic_speed - P)\n\n        # Send to Motors\n        robot.run_motors_speed(left_speed, right_speed)\n\n    time.sleep(0.01)\n",
-      "verification_summary": "Verification for lesson: Adaptive Speed — 5.4\nStart: x=40, y=18.5\nCheckpoints: (105, 60), (60, 79), (80, 16) - required in order\nHardware evidence: {\"status\": \"verified\", \"submissionId\": 24423, \"date\": \"2026-10-16\", \"additionalSubmissionIds\": [24425], \"notes\": \"Both runs reached all three checkpoints with loss_threshold=500. Telemetry run recorded minimum peak 932; a below-700 on-line dip was not reproduced.\"}\nThe physical and simulator checks are distinct; consult their labeled rules. Reset failures before student execution are infrastructure failures. Do not infer a student-code failure from reset or video delivery alone. Provide hints rather than a complete solution.",
+      "assignment_full_text": "---\nindex: 31\nmodule: module_5\ntask: adaptive_speed\nprevious: proportional_control\nnext: sandbox\n---\n\n# Mission 5.4 Adaptive Speed\n\n**Completion:** Pass **Verify on robot**. The simulator is available for practice.\n\nStarting settings for this exercise: `sensitivity = 245`, `max_speed = 30`, `kp = 20`, `braking_force = 10`, `loss_threshold = 500`.\nSensitivity is the Octoliner setup value (0–255); the detection threshold is a separate value applied to analog readings. Check the readings if lighting or sensor position changes.\n\n## Objective\nMake the rover race-ready by implementing an Adaptive Speed algorithm that automatically slows down before corners using the `abs()` function.\n\n![Advanced](https://img.shields.io/badge/Difficulty-Advanced-red)\n\n## Introduction\nYour Proportional Controller is stable, but it has a flaw: it drives at a constant `base_speed`.\nIf you set the speed to `30`, the robot easily navigates sharp corners, but crawls agonizingly slowly on straightaways. If you increase the speed to `80`, it flies down the straights but crashes on the first sharp turn because it's going too fast to steer!\n\nThink about real racing drivers. They don't press the gas pedal identically the whole track. They accelerate on the straights and hit the brakes *before* entering a turn. Today, we will teach your rover to do exactly that.\n\n## Theory\n### 1. Absolute Error (`abs`)\nTo know *when* to brake, the robot needs to know if it's approaching a turn.\nOur Error ranges from `-1.0` to `1.0`. We don't care if the turn is left or right; we only care about the *size* of the Error.\n\nPython has a built-in function called `abs()` (Absolute Value) that removes the minus sign:\n* `abs(-0.8)` becomes `0.8`\n* `abs(0.0)` stays `0.0`\n\n### 2. The Adaptive Speed Formula\nInstead of a fixed `base_speed`, we will calculate a `dynamic_speed` every single loop using this formula:\n`dynamic_speed = max_speed - (braking_force * abs(position))`\n\n* On a straight line (`position = 0.0`), the robot drives at the full `max_speed`.\n* On a sharp turn (e.g., `position = 1.0`), the robot subtracts the full `braking_force` from its speed, safely slowing down to execute the turn!\n\n## Assignment\n\nPass all three checkpoints in order. The physical check stops automatically at the third checkpoint. Path estimates the distance travelled along the route from camera frames. Complete the route within 60 seconds.\nUpgrade your P-Controller to the ultimate Adaptive Speed Controller!\n\n**Requirements:**\n1. **Setup:** Use your code from Mission 5.3.\n2. **Control Variables:** Remove `base_speed`, set `kp = 20`, and create two new variables before the loop:\n   * `max_speed = 30`\n   * `braking_force = 10`\n3. **Adaptive Math:** Inside the loop, before calculating `P`:\n   * Calculate `dynamic_speed` using the formula with `abs(position)`.\n4. **The P-Controller:**\n   * Calculate `P` as usual (`kp * position`).\n   * Calculate `left_speed` and `right_speed` using your new `dynamic_speed` instead of a fixed base speed. Don't forget to use `int()`!\n5. **Execute:** Send the speeds to the motors. Watch your robot accelerate on the straights, dynamically brake for the corners, and **complete one full lap!**\n\n**Verification:** Start with sensitivity `245`, a `0.01` second pause after reading the sensor array, and a `0.01` second pause at the end of the loop. Keep the supplied line-loss filter. Stop and break after five consecutive samples with `max(sensor_array) < loss_threshold`. Reset the counter when the line returns. Start with `loss_threshold = 500`; this is a separate line-loss threshold, not a steering threshold. Calibrate it from readings on the actual surface: it must be above the maximum background reading and below the weakest maximum reading while on the line. A lower threshold avoids false stops only if it still distinguishes the background. The checker accepts calibrated literal thresholds and named constants; it does not require exactly 700. The robot starts on the line facing right. The physical check allows up to `60` seconds. Both checks end at the third checkpoint.\n\n**The Tuning Challenge (Optional):**\nAfter completing a lap, change one parameter at a time and compare the result:\n* Increase or decrease `kp` slightly and observe steering corrections.\n* Change `braking_force` and compare the speed on straights and corners.\n* Increase `max_speed` in small steps only after the current setup reliably completes the route.\n\nRetain the line-loss failsafe for every experiment.\n\n## Conclusion\nYou have built a controller that adjusts its speed using the measured line error. Compare its lap with the fixed-speed controller from Mission 5.3 and change one parameter at a time when tuning.\n",
+      "assignment_summary": "--- index: 31 module: module_5 task: adaptive_speed previous: proportional_control next: sandbox --- # Mission 5.4 Adaptive Speed **Completion:** Pass **Verify on robot**. The simulator is available for practice. Starting settings for this exercise: `sensitivity = 245`, `max_speed = 30`, `kp = 20`, `braking_force = 10`, `loss_threshold = 500`. Sensitivity is the Octoliner setup value (0–255); the detection threshold is a separate value applied to analog readings. Check the readings if lighting or sensor position changes. ## Objective Make the rover race-ready by implementing an Adaptive Speed algorithm that automatically slows down before corners using the `abs()` function. ![Advanced](https://img.shields.io/badge/Difficulty-Advanced-red) ## Introduction Your Proportional Controller is stable, but it has a flaw: it drives at a constant `base_speed`. If you set the speed to `30`, the robot easily navigates sharp corners, but crawls agonizingly slowly on straightaways. If you increase the speed to `80`, it flies down the straights but crashes on the first sharp turn because it's going too fast to steer! Think about real racing drivers. They don't press the gas pedal identically the whole track. They accelerate on the straights and hit the brakes *before* entering a turn. Today, we will teach your rover to do exactly that. ## Theory ### 1. Absolute Error (`abs`) To know *when* to brake, the robot needs to know if it's approaching a turn. Our Error ranges from `-1.0` to `1.0`. We don't care if the turn is left or right; we only care about the *size* of the Error. Python has a built-in function called `abs()` (Absolute Value) that removes the minus sign: * `abs(-0.8)` becomes `0.8` * `abs(0.0)` stays `0.0` ### 2. The Adaptive Speed Formula Instead of a fixed `base_speed`, we will calculate a `dynamic_speed` every single loop using this formula: `dynamic_speed = max_speed - (braking_force * abs(position))` * On a straight line (`position = 0.0`), the robot drives at the f",
+      "reference_solution_text": "import machine\nimport time\nfrom lineRobot import Robot\nfrom octoliner import Octoliner\n\nrobot = Robot()\ni2c = machine.I2C(scl=machine.Pin(22), sda=machine.Pin(21), freq=100000)\noctoliner = Octoliner()\noctoliner.begin(i2c)\n\noctoliner.set_sensitivity(245)\n\nkp = 20\nmax_speed = 30\nbraking_force = 10\nloss_threshold = 500\n\nprint(\"Starting Adaptive Speed Controller...\")\n\nlost_readings = 0\nwhile True:\n    sensor_array = octoliner.analog_read_all()\n    time.sleep(0.01)\n    position = octoliner.track_line()\n\n    # Failsafe Check\n    if max(sensor_array) < loss_threshold:\n        lost_readings += 1\n        if lost_readings < 5:\n            time.sleep(0.01)\n            continue\n        print(\"CRITICAL: Line lost! Emergency Stop.\")\n        robot.stop()\n        break\n    else:\n        lost_readings = 0\n        # Calculate Adaptive Speed\n        dynamic_speed = max_speed - (braking_force * abs(position))\n\n        # Calculate P-Controller Power\n        P = kp * position\n\n        # Apply Power to Dynamic Speed\n        left_speed = int(dynamic_speed + P)\n        right_speed = int(dynamic_speed - P)\n\n        # Send to Motors\n        robot.run_motors_speed(left_speed, right_speed)\n\n    time.sleep(0.01)\n",
+      "verification_summary": "Verification for lesson: Adaptive Speed — 5.4\nStart: x=40, y=18.5\nCheckpoints: [(105, 60), (60, 79), (80, 16)] - required in order\nHardware evidence: {\"status\": \"pending\", \"date\": null, \"submissionId\": null}\nThe physical and simulator checks are distinct; consult their labeled rules. Reset failures before student execution are infrastructure failures. Do not infer a student-code failure from reset or video delivery alone. Provide hints rather than a complete solution.",
       "verification_rules": {
         "physical_start": {
           "xCm": 40,
@@ -3035,6 +3035,7 @@
           },
           {
             "type": "ordered-checkpoints",
+            "stopProgramOnPass": true,
             "points": [
               {
                 "xM": 1.05,
@@ -3049,27 +3050,22 @@
                 "yM": 0.84
               }
             ],
-            "toleranceM": 0.1,
-            "stopProgramOnPass": true
+            "toleranceM": 0.1
           },
           {
             "type": "program-finished"
           }
         ],
         "physical_validation": {
-          "status": "verified",
-          "submissionId": 24423,
-          "date": "2026-10-16",
-          "additionalSubmissionIds": [
-            24425
-          ],
-          "notes": "Both runs reached all three checkpoints with loss_threshold=500. Telemetry run recorded minimum peak 932; a below-700 on-line dip was not reproduced."
+          "status": "pending",
+          "date": null,
+          "submissionId": null
         },
         "starting_parameters": {
           "sensitivity": 245,
-          "max_speed": 40,
-          "kp": 25,
-          "braking_force": 20,
+          "max_speed": 30,
+          "kp": 20,
+          "braking_force": 10,
           "loss_threshold": 500
         },
         "execution_mode": "simulation-and-lab",
@@ -3079,25 +3075,28 @@
           "full reference solution",
           "raw checker implementation",
           "hidden test thresholds"
-        ]
+        ],
+        "starter_guidance": "Zero values marked for completion are placeholders. Ask students to tune the controller from observations. The reference gains are examples, not required answers."
       },
       "common_mistakes": [
         "A reset failure before student execution is an infrastructure/positioning failure, not evidence that the student algorithm is wrong.",
         "Do not confuse sensitivity (0–255 setup setting) with the analog detection threshold. Use the dated task-specific settings, not one sensitivity for every lesson.",
         "Facing forward, Octoliner indices 0–2 are right, 3–4 center, 5–7 left.",
-        "The line-loss threshold is calibratable, not fixed at 700; begin at 500 and verify separation between line and background."
+        "The line-loss threshold is calibratable, not fixed at 700; begin at 500 and verify separation between line and background.",
+        "Pass all three checkpoints in order. The physical check finishes at the third checkpoint. Path estimates cumulative travel from camera frames.",
+        "Keep the five-sample stop. Reset the counter as soon as the line returns."
       ],
       "repo_refs": {
         "context_manifest_schema": 1,
         "course_repo_url": "https://github.com/autolab-fi/Metropolia-Line-Python-Course",
         "task_url": "https://raw.githubusercontent.com/autolab-fi/Metropolia-Line-Python-Course/main/lessons/module_5/mission_5.4.md",
         "reference_url": "https://raw.githubusercontent.com/autolab-fi/Metropolia-Line-Python-Course/main/solutions/module_5/adaptive_speed_reference.py",
-        "guidance_updated": "2026-10-16",
+        "guidance_updated": "2026-12-19",
         "source_sha256": {
-          "lesson": "dd5d9820910ab0a7bf54f6adbc0fbf36865e297a8b62de7589e9cf2133e9bccd",
-          "template": "7f23bc75b9e3f6aa9e41628c5c8e77b7debc8efe500b8b2332df7cfb5e76064e",
-          "reference": "1805dfa6010ea322ad1b99971e80d4cf101d415ff4dff9e449eb9259b74e2f53",
-          "checker": "a4b3da517dd9eefe29a45c2decc8de4d7e1a484a45b6f8c3683772852ee9e177",
+          "lesson": "07445fdbaf7ee8393b0523a75b7179fe972bb5422275476a6d8d2393e916b917",
+          "template": "b06cd528da4fcd2a2130e6dac2a5adea2bd4ed9281b970ae62d7c31576d4733d",
+          "reference": "dba99c3e98e212813d746aeb159931bb19997815c6f1d94c532f8ce106140486",
+          "checker": "c41917566faf2ddd96946555bd66fa22558d17fbb88420ad26d8e843e99fff29",
           "simulation": "9bfbf5a749cf9e88016bcf23c5ade96c3dd8cbb3b13359dd0acd489c71af9bf0"
         }
       },
@@ -3480,10 +3479,10 @@
       "checker_source_ref": "https://raw.githubusercontent.com/autolab-fi/Metropolia-Line-Python-Course/main/verifications/module_11.py"
     },
     "adaptive_racing": {
-      "assignment_full_text": "---\nindex: 38\nmodule: module_11\ntask: adaptive_racing\nprevious: visual_telemetry\nnext: \n---\n# Task 4 Adaptive Racing\n\nStarting settings for this exercise: `sensitivity = 245`, `max_speed = 40`, `kp = 25`, `braking_force = 20`.\nSensitivity is the Octoliner setup value (0–255); the detection threshold is a separate value applied to analog readings. Check the readings if lighting or sensor position changes.\n\n## Objective\nDemonstrate your ability to debug faulty logic, fix syntax errors, and organize code.\n\n![Advanced](https://img.shields.io/badge/Difficulty-Advanced-red)\n\n## Assignment\nWe have written an Advanced Adaptive Speed Controller for the rover's final race. However, the script is broken. The code contains **5 distinct bugs**.\n\nYour task is to act as the Senior Engineer: find the bugs, fix them, and clean up the variables so the rover can navigate the track.\n\n**Your Bug Hunt Checklist:**\n1. **The Syntax Bug:** Python refuses to run the code.\n2. **The Import Bug:** A crucial library is missing.\n3. **The Setup Bug:** Something is initialized, but is not configured.\n4. **The Array Bug:** The controller is trying to do math using an entire array of 8 sensors. Use the correct tracking function.\n5. **The Coma Bug:** The rover is updating sensors too slowly.\n\n## Conclusion\nIf you fix all 5 bugs and organize your variables, the rover will smoothly and rapidly navigate the final sector using adaptive braking. Good luck, Engineer!\n\nUse the verified Metropolia starting settings: sensitivity `245`, `max_speed = 40`, `kp = 25`, `braking_force = 20`, and a `0.01` second loop pause. Keep the line-loss stop from the previous controller exercises. The robot starts at `(40, 18.5)` cm facing right and must pass `(105, 60)`, `(60, 79)`, then `(80, 16)` in order. Driving straight for 30 cm is not a completed race.\n",
-      "assignment_summary": "--- index: 38 module: module_11 task: adaptive_racing previous: visual_telemetry next: --- # Task 4 Adaptive Racing Starting settings for this exercise: `sensitivity = 245`, `max_speed = 40`, `kp = 25`, `braking_force = 20`. Sensitivity is the Octoliner setup value (0–255); the detection threshold is a separate value applied to analog readings. Check the readings if lighting or sensor position changes. ## Objective Demonstrate your ability to debug faulty logic, fix syntax errors, and organize code. ![Advanced](https://img.shields.io/badge/Difficulty-Advanced-red) ## Assignment We have written an Advanced Adaptive Speed Controller for the rover's final race. However, the script is broken. The code contains **5 distinct bugs**. Your task is to act as the Senior Engineer: find the bugs, fix them, and clean up the variables so the rover can navigate the track. **Your Bug Hunt Checklist:** 1. **The Syntax Bug:** Python refuses to run the code. 2. **The Import Bug:** A crucial library is missing. 3. **The Setup Bug:** Something is initialized, but is not configured. 4. **The Array Bug:** The controller is trying to do math using an entire array of 8 sensors. Use the correct tracking function. 5. **The Coma Bug:** The rover is updating sensors too slowly. ## Conclusion If you fix all 5 bugs and organize your variables, the rover will smoothly and rapidly navigate the final sector using adaptive braking. Good luck, Engineer! Use the verified Metropolia starting settings: sensitivity `245`, `max_speed = 40`, `kp = 25`, `braking_force = 20`, and a `0.01` second loop pause. Keep the line-loss stop from the previous controller exercises. The robot starts at `(40, 18.5)` cm facing right and must pass `(105, 60)`, `(60, 79)`, then `(80, 16)` in order. Driving straight for 30 cm is not a completed race. ",
-      "reference_solution_text": "import machine\nimport time\nfrom lineRobot import Robot\nfrom octoliner import Octoliner\n\nrobot = Robot()\ni2c = machine.I2C(scl=machine.Pin(22), sda=machine.Pin(21), freq=100000)\noctoliner = Octoliner()\noctoliner.begin(i2c)\n\noctoliner.set_sensitivity(245)\n\nkp = 25\nmax_speed = 40\nbraking_force = 20\n\nprint(\"Starting Adaptive Racing Controller...\")\n\nwhile True:\n    sensor_array = octoliner.analog_read_all()\n    time.sleep(0.01)\n    position = octoliner.track_line()\n\n    # Failsafe Check\n    if max(sensor_array) < 700:\n        print(\"CRITICAL: Line lost! Emergency Stop.\")\n        robot.stop()\n        break\n    else:\n        # Calculate Adaptive Speed\n        dynamic_speed = max_speed - (braking_force * abs(position))\n\n        # Calculate P-Controller Power\n        P = kp * position\n\n        # Apply Power to Dynamic Speed\n        left_speed = int(dynamic_speed + P)\n        right_speed = int(dynamic_speed - P)\n\n        # Send to Motors\n        robot.run_motors_speed(left_speed, right_speed)\n\n    time.sleep(0.01)\n",
-      "verification_summary": "Verification for Mission 11.4: Code Clinic (Adaptive Racing)\nStudents must fix 5 bugs:\n1. SyntaxError (missing colon)\n2. Missing 'import time'\n3. Empty set_sensitivity()\n4. analog_read_all() -> track_line()\n5. time.sleep(5) -> time.sleep(0.05)\nHardware evidence: {\"status\": \"verified\", \"submissionId\": 21895, \"date\": \"2026-10-06\"}\nThe physical and simulator checks are distinct; consult their labeled rules. Reset failures before student execution are infrastructure failures. Do not infer a student-code failure from reset or video delivery alone. Provide hints rather than a complete solution.",
+      "assignment_full_text": "---\nindex: 38\nmodule: module_11\ntask: adaptive_racing\nprevious: visual_telemetry\nnext:\n---\n# Task 4 Adaptive Racing\n\n**Completion:** Pass **Verify on robot**. The simulator is available for practice.\n\nStarting settings for this exercise: `sensitivity = 245`, `max_speed = 30`, `kp = 20`, `braking_force = 10`.\nSensitivity is the Octoliner setup value (0–255); the detection threshold is a separate value applied to analog readings. Check the readings if lighting or sensor position changes.\n\n## Objective\nDemonstrate your ability to debug faulty logic, fix syntax errors, and organize code.\n\n![Advanced](https://img.shields.io/badge/Difficulty-Advanced-red)\n\n## Assignment\nWe have written an Advanced Adaptive Speed Controller for the rover's final race. However, the script is broken. The code contains **5 distinct bugs**.\n\nYour task is to act as the Senior Engineer: find the bugs, fix them, and clean up the variables so the rover can navigate the track.\n\n**Your Bug Hunt Checklist:**\n1. **The Syntax Bug:** Python refuses to run the code.\n2. **The Import Bug:** A crucial library is missing.\n3. **The Setup Bug:** Something is initialized, but is not configured.\n4. **The Array Bug:** The controller is trying to do math using an entire array of 8 sensors. Use the correct tracking function.\n5. **The Coma Bug:** The rover is updating sensors too slowly.\n\n## Conclusion\nIf you fix all 5 bugs and organize your variables, the rover will smoothly and rapidly navigate the final sector using adaptive braking. Good luck, Engineer!\n\nUse these starting settings on either robot: sensitivity `245`, `max_speed = 30`, `kp = 20`, `braking_force = 10`, and a `0.01` second loop pause. Keep the supplied filter. It stops after five consecutive readings below 700 and resets when the line returns. The checker ends the run at the third checkpoint. The physical display estimates the path from camera positions. The robot starts at `(40, 18.5)` cm facing right and must pass `(105, 60)`, `(60, 79)`, then `(80, 16)` in order. Driving straight for 30 cm is not a completed race.\n",
+      "assignment_summary": "--- index: 38 module: module_11 task: adaptive_racing previous: visual_telemetry next: --- # Task 4 Adaptive Racing **Completion:** Pass **Verify on robot**. The simulator is available for practice. Starting settings for this exercise: `sensitivity = 245`, `max_speed = 30`, `kp = 20`, `braking_force = 10`. Sensitivity is the Octoliner setup value (0–255); the detection threshold is a separate value applied to analog readings. Check the readings if lighting or sensor position changes. ## Objective Demonstrate your ability to debug faulty logic, fix syntax errors, and organize code. ![Advanced](https://img.shields.io/badge/Difficulty-Advanced-red) ## Assignment We have written an Advanced Adaptive Speed Controller for the rover's final race. However, the script is broken. The code contains **5 distinct bugs**. Your task is to act as the Senior Engineer: find the bugs, fix them, and clean up the variables so the rover can navigate the track. **Your Bug Hunt Checklist:** 1. **The Syntax Bug:** Python refuses to run the code. 2. **The Import Bug:** A crucial library is missing. 3. **The Setup Bug:** Something is initialized, but is not configured. 4. **The Array Bug:** The controller is trying to do math using an entire array of 8 sensors. Use the correct tracking function. 5. **The Coma Bug:** The rover is updating sensors too slowly. ## Conclusion If you fix all 5 bugs and organize your variables, the rover will smoothly and rapidly navigate the final sector using adaptive braking. Good luck, Engineer! Use these starting settings on either robot: sensitivity `245`, `max_speed = 30`, `kp = 20`, `braking_force = 10`, and a `0.01` second loop pause. Keep the supplied filter. It stops after five consecutive readings below 700 and resets when the line returns. The checker ends the run at the third checkpoint. The physical display estimates the path from camera positions. The robot starts at `(40, 18.5)` cm facing right and must pass `(105, 60)`, `(60, 79)`, then `(80, 16)` ",
+      "reference_solution_text": "import machine\nimport time\nfrom lineRobot import Robot\nfrom octoliner import Octoliner\n\nrobot = Robot()\ni2c = machine.I2C(scl=machine.Pin(22), sda=machine.Pin(21), freq=100000)\noctoliner = Octoliner()\noctoliner.begin(i2c)\n\noctoliner.set_sensitivity(245)\n\nkp = 20\nmax_speed = 30\nbraking_force = 10\n\nprint(\"Starting Adaptive Racing Controller...\")\n\nlost_readings = 0\nwhile True:\n    sensor_array = octoliner.analog_read_all()\n    time.sleep(0.01)\n    position = octoliner.track_line()\n\n    # Failsafe Check\n    if max(sensor_array) < 700:\n        lost_readings += 1\n        if lost_readings < 5:\n            time.sleep(0.01)\n            continue\n        print(\"CRITICAL: Line lost! Emergency Stop.\")\n        robot.stop()\n        break\n    else:\n        lost_readings = 0\n        # Calculate Adaptive Speed\n        dynamic_speed = max_speed - (braking_force * abs(position))\n\n        # Calculate P-Controller Power\n        P = kp * position\n\n        # Apply Power to Dynamic Speed\n        left_speed = int(dynamic_speed + P)\n        right_speed = int(dynamic_speed - P)\n\n        # Send to Motors\n        robot.run_motors_speed(left_speed, right_speed)\n\n    time.sleep(0.01)\n",
+      "verification_summary": "Five debugging exercises, followed by one ordered lap.\nHardware evidence: {\"status\": \"pending\", \"date\": null, \"submissionId\": null}\nThe physical and simulator checks are distinct; consult their labeled rules. Reset failures before student execution are infrastructure failures. Do not infer a student-code failure from reset or video delivery alone. Provide hints rather than a complete solution.",
       "verification_rules": {
         "physical_start": {
           "xCm": 40,
@@ -3494,8 +3493,6 @@
           ]
         },
         "physical_checker_constants": {
-          "TASK_DURATION": 60.0,
-          "MIN_MOVEMENT_DISTANCE": 30.0,
           "CHECKPOINTS": [
             [
               105,
@@ -3510,7 +3507,8 @@
               16
             ]
           ],
-          "CHECKPOINT_RADIUS": 10.0
+          "CHECKPOINT_RADIUS": 10.0,
+          "MIN_MOVEMENT_DISTANCE": 30.0
         },
         "simulator_checks": [
           {
@@ -3518,6 +3516,8 @@
             "requiredMethods": [
               "set_sensitivity",
               "track_line",
+              "analog_read_all",
+              "stop",
               "run_motors_speed"
             ],
             "requiredFeatures": [
@@ -3545,6 +3545,7 @@
           },
           {
             "type": "ordered-checkpoints",
+            "stopProgramOnPass": true,
             "points": [
               {
                 "xM": 1.05,
@@ -3559,23 +3560,22 @@
                 "yM": 0.84
               }
             ],
-            "toleranceM": 0.1,
-            "stopProgramOnPass": true
+            "toleranceM": 0.1
           },
           {
             "type": "program-finished"
           }
         ],
         "physical_validation": {
-          "status": "verified",
-          "submissionId": 21895,
-          "date": "2026-10-06"
+          "status": "pending",
+          "date": null,
+          "submissionId": null
         },
         "starting_parameters": {
           "sensitivity": 245,
-          "max_speed": 40,
-          "kp": 25,
-          "braking_force": 20
+          "max_speed": 30,
+          "kp": 20,
+          "braking_force": 10
         },
         "execution_mode": "simulation-and-lab",
         "completion_requires": "successful physical verification; simulation is practice",
@@ -3589,20 +3589,21 @@
       "common_mistakes": [
         "A reset failure before student execution is an infrastructure/positioning failure, not evidence that the student algorithm is wrong.",
         "Do not confuse sensitivity (0–255 setup setting) with the analog detection threshold. Use the dated task-specific settings, not one sensitivity for every lesson.",
-        "Facing forward, Octoliner indices 0–2 are right, 3–4 center, 5–7 left."
+        "Facing forward, Octoliner indices 0–2 are right, 3–4 center, 5–7 left.",
+        "Keep the supplied five-reading loss filter. Restore the short loop delay, detect the line and visit all three points in order. The path display sums camera movements."
       ],
       "repo_refs": {
         "context_manifest_schema": 1,
         "course_repo_url": "https://github.com/autolab-fi/Metropolia-Line-Python-Course",
         "task_url": "https://raw.githubusercontent.com/autolab-fi/Metropolia-Line-Python-Course/main/lessons/module_11/task_4.md",
         "reference_url": "https://raw.githubusercontent.com/autolab-fi/Metropolia-Line-Python-Course/main/solutions/module_11/adaptive_racing_reference.py",
-        "guidance_updated": "2026-10-06",
+        "guidance_updated": "2026-12-19",
         "source_sha256": {
-          "lesson": "c65abe90f6d6cf5874afec66bb4d626be54d8b6fe5eed7f3facd6e7fdf0ceba5",
-          "template": "aba78b061cf324b3507ecf8c6875a99df542e5a3be5f9c443d7fb3fc4d75cf48",
-          "reference": "01af7d906003e2b16bf8ac3223794cd68b446fab20559c2ab86edd29f6683c8c",
-          "checker": "4744a2493b56a75a8916414cab1952acde6e157f6c826b496325a0aef94e4268",
-          "simulation": "226b6cde79bdda0df6bafda173c9354b122fa9bc4ee3ba3692dd33c57e424d95"
+          "lesson": "e1326cc4dcf8aa63c54b4ec241fda27a14ad9985c3f1cbc010253418b5c98370",
+          "template": "d648dfe539ca7c20ce9d2245463fe5eb162b9de6d8f62ed818a3a9f3c27ce7c5",
+          "reference": "80004a95a9697339ef6af42ecf9feb46c9aa87792a14a98c0c8e424615461638",
+          "checker": "a14db5df064bd751e3cd0e13f56ee4c562b69450191cb415531582ffed31b9a7",
+          "simulation": "2b7bfb31925874db27816a13fc6ebc030e4c83c354da53071684f6a2a49fb460"
         }
       },
       "checker_source_ref": "https://raw.githubusercontent.com/autolab-fi/Metropolia-Line-Python-Course/main/verifications/module_11.py"

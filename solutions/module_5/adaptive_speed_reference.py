@@ -10,13 +10,14 @@ octoliner.begin(i2c)
 
 octoliner.set_sensitivity(245)
 
-kp = 25
-max_speed = 40
-braking_force = 20
+kp = 20
+max_speed = 30
+braking_force = 10
 loss_threshold = 500
 
 print("Starting Adaptive Speed Controller...")
 
+lost_readings = 0
 while True:
     sensor_array = octoliner.analog_read_all()
     time.sleep(0.01)
@@ -24,10 +25,15 @@ while True:
 
     # Failsafe Check
     if max(sensor_array) < loss_threshold:
+        lost_readings += 1
+        if lost_readings < 5:
+            time.sleep(0.01)
+            continue
         print("CRITICAL: Line lost! Emergency Stop.")
         robot.stop()
         break
     else:
+        lost_readings = 0
         # Calculate Adaptive Speed
         dynamic_speed = max_speed - (braking_force * abs(position))
 

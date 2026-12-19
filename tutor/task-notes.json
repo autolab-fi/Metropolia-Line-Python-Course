@@ -463,9 +463,9 @@
       ],
       "parameters": {
         "sensitivity": 245,
-        "max_speed": 40,
-        "kp": 25,
-        "braking_force": 20,
+        "max_speed": 30,
+        "kp": 20,
+        "braking_force": 10,
         "loss_threshold": 500
       }
     },
@@ -553,9 +553,9 @@
       ],
       "parameters": {
         "sensitivity": 245,
-        "max_speed": 40,
-        "kp": 25,
-        "braking_force": 20
+        "max_speed": 30,
+        "kp": 20,
+        "braking_force": 10
       }
     },
     "logical_operators": {
