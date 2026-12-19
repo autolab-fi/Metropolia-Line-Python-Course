@@ -60,7 +60,7 @@ If the diagnostic is missing, save a copy of any edits you want to keep before r
 
 ![Close-up of the current browser simulator showing the robot and track](https://raw.githubusercontent.com/autolab-fi/Metropolia-Line-Python-Course/main/images/platform/ondroid-simulator-jezero-20261007.png)
 
-**Verify on robot** sends your program to the physical robot. Review Output, execution status and available video or feedback when the run finishes. If the robot is busy, your submission may wait in the queue.
+**Verify on robot** sends your program to the physical robot. Both checks require the supplied movement sequence and completion message. Review Output, execution status and available video or feedback when the run finishes. If the robot is busy, your submission may wait in the queue.
 
 For 18 of the 21 core activities, a successful **Check in simulator** or **Verify on robot** completes the activity and sends the same grade to Moodle. You do not need to repeat a passed activity on the other target.
 

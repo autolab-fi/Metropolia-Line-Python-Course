@@ -32,4 +32,4 @@ Your task is to act as the Senior Engineer: find the bugs, fix them, and clean u
 ## Conclusion
 If you fix all 5 bugs and organize your variables, the rover will smoothly and rapidly navigate the final sector using adaptive braking. Good luck, Engineer!
 
-Use the verified Metropolia starting settings: sensitivity `245`, `max_speed = 40`, `kp = 25`, `braking_force = 20`, and a `0.01` second loop pause. Keep the line-loss stop from the previous controller exercises. The robot starts at `(40, 18.5)` cm facing right and must pass `(105, 60)`, `(60, 79)`, then `(80, 16)` in order. Driving straight for 30 cm is not a completed race.
+Use these Metropolia starting settings: sensitivity `245`, `max_speed = 40`, `kp = 25`, `braking_force = 20`, and a `0.01` second loop pause. Keep the supplied filter. It stops after five consecutive readings below 700 and resets when the line returns. The checker ends the run at the third checkpoint. The physical display estimates the path from camera positions. The robot starts at `(40, 18.5)` cm facing right and must pass `(105, 60)`, `(60, 79)`, then `(80, 16)` in order. Driving straight for 30 cm is not a completed race.
