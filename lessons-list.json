@@ -118,7 +118,7 @@
                 "sn": 12,
                 "name": "Encoder Theory",
                 "description": "Reading sensor data to measure rotation and distance.",
-                "template": "from lineRobot import Robot\nimport math\nimport time\n\nrobot = Robot()\nR = 3.4\n\n# TODO: Reset both encoders.\n# TODO: Start both motors with raw PWM and add a short timed pulse.\n# Stop each motor separately so you can still read the encoders.\nrobot.stop_motor_left()\nrobot.stop_motor_right()\ntime.sleep(0.3)\n\n# TODO: Replace None with the two readings and the distance formula.\nleft_deg = None\nright_deg = None\ndistance = None\nprint(\"Encoder degrees left:\", left_deg)\nprint(\"Encoder degrees right:\", right_deg)\nprint(\"Distance in cm:\", distance)\n",
+                "template": "from lineRobot import Robot\nimport math\nimport time\n\nrobot = Robot()\nR = 3.21\n\n# TODO: Reset both encoders.\n# TODO: Start both motors with raw PWM and add a short timed pulse.\n# Stop each motor separately so you can still read the encoders.\nrobot.stop_motor_left()\nrobot.stop_motor_right()\ntime.sleep(0.3)\n\n# TODO: Replace None with the two readings and the distance formula.\nleft_deg = None\nright_deg = None\ndistance = None\nprint(\"Encoder degrees left:\", left_deg)\nprint(\"Encoder degrees right:\", right_deg)\nprint(\"Distance in cm:\", distance)\n",
                 "executionMode": "simulation-and-lab"
             },
             {

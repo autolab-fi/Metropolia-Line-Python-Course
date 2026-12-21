@@ -9,7 +9,6 @@ next: for_loops
 
 **Completion:** Pass **Check in simulator** or **Verify on robot** to complete this activity and receive the same Moodle grade. Choose either option.
 
-
 ## Objective
 Learn what a function is and how to create your own custom functions in MicroPython.
 
@@ -88,7 +87,7 @@ Write a program that makes the robot turn approximately **180 degrees** by creat
 
 **Hint:** Because our robot uses a differential drive, it can rotate on the spot. To do this, one wheel must spin forward while the other spins backward at the same time!
 
-The simulator accepts an error of up to 15°. On the physical robot the error must be less than 10°. Hold the final heading for at least one second on the robot. Tune the duration separately in each environment.
+The final heading error must be at most 15°. Hold the final heading for at least one second on the robot. Tune the duration separately in each environment.
 
 ## Conclusion
 Congratulations! You are no longer just a driver; you are now extending the robot's core software. Custom functions are the building blocks of advanced programming. Next up, we will learn how to repeat these functions automatically!
