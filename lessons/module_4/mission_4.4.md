@@ -48,7 +48,7 @@ def detect_color_name(r, g, b):
 
 ## Assignment
 
-The rover starts at **(125, 84) cm**, facing toward the top of the camera image, along the right-hand color corridor. Take six readings, each followed by a 10 cm forward move. Use `robot.move_forward_speed_distance(40, 10)` for these short scanning steps; the lower speed helps the robot stop consistently.
+The simulator starts at **(125, 84) cm**. The Metropolia robot targets **(125, 89) cm** to allow for positioning error. Both face the top of the camera image along the right-hand color corridor. On HAMK the reset uses the local color corridor. Take six readings, each followed by a 10 cm forward move. Use `robot.move_forward_speed_distance(40, 10)` for these short scanning steps; the lower speed helps the robot stop consistently.
 Your task is to upgrade your Linear Scanner from the previous mission. You will create a custom Python function that uses math to convert raw RGB data into a specific color name ("Red", "Green", or "Floor"), and then apply it to your scanning loop.
 
 **⚠️ WARNING: The Illumination Trap!** The grey test-track background under the lab lights might reflect more red light than you expect (sometimes over 40% of the total light).
@@ -60,7 +60,7 @@ Your task is to upgrade your Linear Scanner from the previous mission. You will 
 1. Set up the hardware: Initialize the `Robot` and the `tcs3472` color sensor on the I2C bus.
 2. Complete the `detect_color_name(r, g, b)` function:
     * Math: Calculate the `total` light, and then divide each color by the total to find `r_ratio`, `g_ratio`, and `b_ratio`.
-    * Logic: Fill in the `if/elif` statements. *Hint: A good starting point for a dominant color is `0.45` (45%). For example, if it's red, `r_ratio` should be `> 0.45`.
+    * Complete the `if/elif` branches. Start with `r_ratio > 0.50` for red and `g_ratio > 0.40` for green. Compare those thresholds with your measurements from Mission 4.3. On the grey floor, red can account for 48% of the total, so a threshold of 0.45 can label the floor as red.
 3. Build the Smart Scanner: Add your previous scanning loop from Mission 4.3 below the function, add small changes inside the loop:
     * Call the function: after reading the `r, g, b` values, pass them into your new function: `color_name = detect_color_name(r, g, b)`.
     * Print: Output the final color name and the raw values using an f-string: `Scan - {color_name} (Raw: R:{r} G:{g} B:{b})`.
