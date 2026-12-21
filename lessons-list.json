@@ -65,7 +65,7 @@
                 "sn": 7,
                 "name": "Sequential navigation",
                 "description": "Plan a multi-step route and document your code using comments.",
-                "template": "# Write code here",
+                "template": "from lineRobot import Robot\n\nrobot = Robot()\n\n# TODO: Add four moves, three turns and at least three comments explaining your route.\n\nrobot.stop()\n",
                 "executionMode": "simulation-or-lab"
             }
         ]
@@ -251,7 +251,7 @@
                 "sn": 25,
                 "name": "Multiple Sensors",
                 "description": "Merge line following and color sensing: LED on for Green, stop on Blue.",
-                "template": "from lineRobot import Robot\nfrom octoliner import Octoliner\nfrom tcs3472 import tcs3472\nimport machine\nimport time\n\nrobot = Robot()\nbus = machine.I2C(sda=machine.Pin(21), scl=machine.Pin(22))\n\noctoliner = Octoliner()\noctoliner.begin(bus)\noctoliner.set_sensitivity(245) # Maybe you need change sensitivity\n\ncolor_sensor = tcs3472(bus)\n\nled = machine.Pin(15, machine.Pin.OUT)\nled.value(0)\n\n\n# Custom function from Mission 4.4\ndef detect_color_name(r, g, b):\n    # TODO: Adapt your classifier from the previous mission.\n    return \"Floor\"\n\nlast_color = \"Floor\"\nthreshold = 700\nspeed = 30\nturn_speed = 3\n\nlost_samples = 0\nwhile True:\n    # TODO: Stop and exit after 15 consecutive samples with no line.\n    # TODO: Read RGB and detect a change from last_color.\n    # TODO: Green turns the LED on, Floor turns it off. Stop on Blue.\n    # TODO: Print changes and LED actions, follow the line and sleep 0.01 s.\n    robot.stop()\n    break  # Move stop and break into your Blue branch.\n",
+                "template": "from lineRobot import Robot\nfrom octoliner import Octoliner\nfrom tcs3472 import tcs3472\nimport machine\nimport time\n\nrobot = Robot()\nbus = machine.I2C(sda=machine.Pin(21), scl=machine.Pin(22))\n\noctoliner = Octoliner()\noctoliner.begin(bus)\noctoliner.set_sensitivity(245)\n\ncolor_sensor = tcs3472(bus)\n\nled = machine.Pin(15, machine.Pin.OUT)\nled.value(0)\n\n\n# Custom function from Mission 4.4\ndef detect_color_name(r, g, b):\n    # TODO: Compare the RGB fractions with readings from the floor and patches.\n    return \"Floor\"\n\nlast_color = \"Floor\"\nthreshold = 700\nspeed = 30\nturn_speed = 3\n\n# First channel of the pair to follow. Use 3 in the simulator and 5 for both physical rovers.\ncentre = 3\nlost_samples = 0\nwhile True:\n    # TODO: Stop and exit after 15 consecutive samples with no line.\n    # TODO: Read RGB and detect a change from last_color.\n    # TODO: Green turns the LED on, Floor turns it off. Stop immediately on Blue.\n    # TODO: Print changes and LED actions, steer using centre and centre + 1 and sleep 0.01 s.\n    robot.stop()\n    break  # Move stop and break into your Blue branch.\n",
                 "executionMode": "simulation-and-lab"
             },
             {
@@ -338,7 +338,7 @@
                 "url": "https://raw.githubusercontent.com/autolab-fi/Metropolia-Line-Python-Course/main/lessons/module_11/task_1.md",
                 "sn": 35,
                 "description": "Navigate a fixed route using distance commands, precise turns, variables, and comments.",
-                "template": "from lineRobot import Robot\n\nrobot = Robot()\n\n# Distances and angles\nforward_1 = \nturn_1 = \nforward_2 = \nturn_2 = \nforward_3 = \nturn_3 = \nforward_4 = \n\n# Move to point 1\n\n# Move to point 2\n\n# Move to point 3\n\n# Move to point 4\n",
+                "template": "from lineRobot import Robot\n\nrobot = Robot()\n\n# TODO: Replace None with map values, then add a comment and commands for each leg.\nforward_1 = None\nturn_1 = None\nforward_2 = None\nturn_2 = None\nforward_3 = None\nturn_3 = None\nforward_4 = None\n\nrobot.stop()\n",
                 "executionMode": "simulation-and-lab"
             },
             {

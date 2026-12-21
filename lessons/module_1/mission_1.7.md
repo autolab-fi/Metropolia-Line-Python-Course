@@ -60,6 +60,12 @@ Start facing right. Visit all four checkpoints in order. Write **at least three 
 
 ![Four survey waypoints on the Jezero track](https://raw.githubusercontent.com/autolab-fi/Metropolia-Line-Python-Course/main/images/jezero/sequential-route.svg)
 
+## Physical verification
+
+Use the map distances and angles in the simulator. On either physical rover, visit all four checkpoints in order. Pass closer than 4 cm to each centre, including the last one. After entering the final circle, stay within 6 cm of its centre and hold still until the check finishes. The camera needs at least 0.75 seconds of steady readings. Stopping 5 cm away without first entering the circle will miss the checkpoint.
+
+Start with the map angles on both robots. The HAMK rover already compensates for straight-line drift. Do not add a second correction to every turn. If you miss a checkpoint, inspect the first missed waypoint in the video and check the preceding distance and turn.
+
 ## Check your work
 
 Practise one segment at a time. At checkpoint 4 the rover should be level with its starting point and facing down. Submit the full route for grading.
