@@ -42,7 +42,7 @@ Instead of a fixed `base_speed`, we will calculate a `dynamic_speed` every singl
 
 ## Assignment
 
-Pass all three checkpoints in order. The physical check stops automatically at the third checkpoint. Path estimates the distance travelled along the route from camera frames. Complete the route within 60 seconds.
+Pass all three checkpoints in order. The physical check stops automatically at the third checkpoint. Path estimates the distance travelled along the route from camera frames. Complete the route within 70 seconds.
 Upgrade your P-Controller to the ultimate Adaptive Speed Controller!
 
 **Requirements:**
@@ -69,3 +69,5 @@ Retain the line-loss failsafe for every experiment.
 
 ## Conclusion
 You have built a controller that adjusts its speed using the measured line error. Compare its lap with the fixed-speed controller from Mission 5.3 and change one parameter at a time when tuning.
+
+**Robot check** — Reach the three checkpoints in order within 70 seconds. With valid controller code, the robot awards 0, 33, 66 or 100 points for zero, one, two or three checkpoints. Start with the loss threshold in the starter code. If you calibrate it, use a number greater than 0 and less than 1024. Keep the five-reading filter.
