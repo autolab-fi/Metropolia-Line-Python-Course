@@ -66,6 +66,7 @@ Use the map distances and angles in the simulator. On either physical rover, vis
 
 Start with the map angles on both robots. The HAMK rover already compensates for straight-line drift. Do not add a second correction to every turn. If you miss a checkpoint, inspect the first missed waypoint in the video and check the preceding distance and turn.
 
+
 ## Check your work
 
 Practise one segment at a time. At checkpoint 4 the rover should be level with its starting point and facing down. Submit the full route for grading.
