@@ -383,7 +383,7 @@
                 "url": "https://raw.githubusercontent.com/autolab-fi/Metropolia-Line-Python-Course/main/lessons/module_12/pilot_route_total.md",
                 "description": "Deliver power cells to three Jezero outposts. Follow the route in order. Report the total distance travelled in centimetres.",
                 "template": "from lineRobot import Robot\nimport time\n\nrobot = Robot()\nroute = ROUTE_CM  # Supplied by the lab at run time\nprint(\"waypoints:\", len(route))\ntry:\n    # TODO: Drive each leg and turn right after it. Report the total once.\n    pass\nfinally:\n    robot.stop()\n",
-                "executionMode": "lab-only"
+                "executionMode": "simulation-or-lab"
             },
             {
                 "str_id": "pilot_sensor_count",

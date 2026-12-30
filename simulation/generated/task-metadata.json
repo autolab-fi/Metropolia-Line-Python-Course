@@ -830,6 +830,24 @@
         "headingRad": -0.0
       },
       "blockLibraryFunctions": false
+    },
+    "pilot_route_total": {
+      "module": "module_12",
+      "verificationFile": "verifications/module_12.py",
+      "physicalStart": {
+        "xCm": 75,
+        "yCm": 30,
+        "direction": [
+          30,
+          0
+        ]
+      },
+      "initialPose": {
+        "xM": 0.75,
+        "yM": 0.7,
+        "headingRad": -0.0
+      },
+      "blockLibraryFunctions": false
     }
   }
 }

@@ -47,6 +47,8 @@ Replace `pass` under the TODO inside `try`. Keep the setup and the `finally` blo
 3. After **every** leg, including the last, call `robot.turn_right()` and then `time.sleep(1)` to wait one second.
 4. After the loop, still inside `try`, print the total once as a single number without units.
 
-## Physical lab
+## Check your program
 
-Choose **Verify on robot**. Watch the camera for three deliveries and three turns. In Output, look for the waypoints message followed by one distance total. If you see a separate total for each leg, check the indentation of your final print.
+Choose **Check in simulator** to run on the virtual course or **Verify on robot** to use the physical lab. Passing either check completes this activity. Both supply the route automatically. Use the same code in both.
+
+Watch the rover for three deliveries and three turns. In Output, look for the waypoints message followed by one distance total. If you see a separate total for each leg, check the indentation of your final print.
