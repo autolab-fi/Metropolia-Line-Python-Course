@@ -1,11 +1,34 @@
+---
+walkthrough: cable-scanner
+---
 # Find the Buried Cable
 
-A dark strip marks a buried power cable. How many of the rover’s eight sensors are over the strip right now?
+Before the crew drills, scan the ground for a dark strip marking a buried power cable. Keep the rover still. How many sensors are over the strip?
+
+## One scan, eight readings
+
+Instead of reading just channel 3, `sensor.analog_read_all()` saves all eight values in the list `readings` (channels 0–7). Darker ground gives higher values. Sensitivity tunes the sensor. The **threshold** is the number your program compares each reading against.
+
+## Make a decision
+
+A comparison gives `True` or `False`. Use `>` for above, `<` for below and `==` for equal. Both `>=` and `<=` include equality.
+
+```python
+for temperature in [18, 30, 35]:
+    if temperature > 30:
+        print("HOT")
+    else:
+        print("NORMAL")
+```
+
+The loop checks one value at a time. Exactly one branch runs each time. At 30 the result is `NORMAL`. Indent both branches inside the loop and each action inside its branch.
 
 ## Your task
 
-The stationary rover takes one live Octoliner scan. Keep the starter and its Scan line. Loop over readings in order. For each value strictly above threshold, print LINE and increment a counter. Otherwise print FLOOR, including at the threshold. Print the final count once as a number. Count channels, not separate cables.
+Keep the starter and its `Scan` line. The `*` prints all eight readings separately. Write your code below the TODO.
 
-## Physical lab
+1. Start a counter at zero **before** the loop.
+2. Loop over `readings` in order. If a value is strictly above `threshold` (800), print `LINE` and add **one** to the counter with `+= 1`. Otherwise print `FLOOR`. Exactly 800 is floor.
+3. **After** the loop, print the count once as a number. Count every matching channel, even neighbours.
 
-Keep the supplied setup and stop logic. Complete the TODO before submitting. Run the program on the lab robot and check the camera and console. The lab selects the available arena.
+Try the simulator or the lab robot. Use the actual scan each time. Even zero or eight matches are possible.

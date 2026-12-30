@@ -1786,6 +1786,31 @@
           "type": "program-finished"
         }
       ]
+    },
+    "pilot_sensor_count": {
+      "mode": "simulation-or-lab",
+      "timeoutSec": 30,
+      "checks": [
+        {
+          "type": "source-code",
+          "requiredMethods": [
+            "analog_read_all",
+            "stop"
+          ],
+          "requiredFeatures": [
+            "for-loop",
+            "if-statement",
+            "print"
+          ]
+        },
+        {
+          "type": "cable-scan",
+          "threshold": 800
+        },
+        {
+          "type": "program-finished"
+        }
+      ]
     }
   }
 }

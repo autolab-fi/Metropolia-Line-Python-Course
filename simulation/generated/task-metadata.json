@@ -848,6 +848,24 @@
         "headingRad": -0.0
       },
       "blockLibraryFunctions": false
+    },
+    "pilot_sensor_count": {
+      "module": "module_12",
+      "verificationFile": "verifications/module_12.py",
+      "physicalStart": {
+        "xCm": 108,
+        "yCm": 30,
+        "direction": [
+          0,
+          30
+        ]
+      },
+      "initialPose": {
+        "xM": 1.025,
+        "yM": 0.7,
+        "headingRad": -1.5707963267948966
+      },
+      "blockLibraryFunctions": true
     }
   }
 }

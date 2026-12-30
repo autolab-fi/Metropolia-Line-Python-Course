@@ -392,7 +392,7 @@
                 "url": "https://raw.githubusercontent.com/autolab-fi/Metropolia-Line-Python-Course/main/lessons/module_12/pilot_sensor_count.md",
                 "description": "A dark strip marks a buried power cable. How many of the rover\u2019s eight sensors are over the strip right now?",
                 "template": "import machine\nimport time\nfrom octoliner import Octoliner\nfrom lineRobot import Robot\n\nrobot = Robot()\nsensor = Octoliner()\nsensor.begin(machine.I2C(scl=machine.Pin(22), sda=machine.Pin(21), freq=100000))\nsensor.set_sensitivity(243)\nthreshold = 800\ntry:\n    readings = sensor.analog_read_all()\nfinally:\n    robot.stop()\nprint(\"Scan\", *readings)\n# TODO: Print LINE or FLOOR for each channel, then the total LINE count.\n",
-                "executionMode": "lab-only"
+                "executionMode": "simulation-or-lab"
             },
             {
                 "str_id": "pilot_line_statistics",
