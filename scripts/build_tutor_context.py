@@ -34,6 +34,10 @@ def checker_details(source, task_id):
 
 def build(check=False):
     lessons = [t for m in json.loads((ROOT/'lessons-list.json').read_text()) for t in m['lessons']]
+    # Addition runs on the paired physical workers and has no simulation metadata.
+    labs = {t['str_id'] for t in lessons if t.get('executionMode') == 'lab-only'}
+    assert labs == {'pilot_route_total', 'pilot_sensor_count', 'pilot_line_statistics', 'pilot_load_report'}
+    lessons = [t for t in lessons if t['str_id'] not in labs]
     notes = json.loads((ROOT/'tutor/task-notes.json').read_text())['tasks']
     sim = json.loads((ROOT/'simulation/manifest.json').read_text())['tasks']
     metadata = json.loads((ROOT/'simulation/generated/task-metadata.json').read_text())['tasks']

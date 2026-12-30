@@ -369,5 +369,49 @@
                 "executionMode": "simulation-and-lab"
             }
         ]
+    },
+    {
+        "name": "Addition",
+        "description": "Software 1 \u00b7 Jezero Expedition",
+        "sn": 8,
+        "str_id": "module_12",
+        "lessons": [
+            {
+                "str_id": "pilot_route_total",
+                "name": "Supply Run",
+                "sn": 39,
+                "url": "https://raw.githubusercontent.com/autolab-fi/Metropolia-Line-Python-Course/main/lessons/module_12/pilot_route_total.md",
+                "description": "Deliver power cells to three Jezero outposts. Follow the route in order. Report the total distance travelled in centimetres.",
+                "template": "from lineRobot import Robot\nimport time\n\nrobot = Robot()\nroute = ROUTE_CM  # Supplied by the lab at run time\nprint(\"waypoints:\", len(route))\ntry:\n    # TODO: Drive each leg and turn right after it. Report the total once.\n    pass\nfinally:\n    robot.stop()\n",
+                "executionMode": "lab-only"
+            },
+            {
+                "str_id": "pilot_sensor_count",
+                "name": "Find the Buried Cable",
+                "sn": 40,
+                "url": "https://raw.githubusercontent.com/autolab-fi/Metropolia-Line-Python-Course/main/lessons/module_12/pilot_sensor_count.md",
+                "description": "A dark strip marks a buried power cable. How many of the rover\u2019s eight sensors are over the strip right now?",
+                "template": "import machine\nimport time\nfrom octoliner import Octoliner\nfrom lineRobot import Robot\n\nrobot = Robot()\nsensor = Octoliner()\nsensor.begin(machine.I2C(scl=machine.Pin(22), sda=machine.Pin(21), freq=100000))\nsensor.set_sensitivity(243)\nthreshold = 800\ntry:\n    readings = sensor.analog_read_all()\nfinally:\n    robot.stop()\nprint(\"Scan\", *readings)\n# TODO: Print LINE or FLOOR for each channel, then the total LINE count.\n",
+                "executionMode": "lab-only"
+            },
+            {
+                "str_id": "pilot_line_statistics",
+                "name": "Return to Base",
+                "sn": 41,
+                "url": "https://raw.githubusercontent.com/autolab-fi/Metropolia-Line-Python-Course/main/lessons/module_12/pilot_line_statistics.md",
+                "description": "Follow the marked trail to base. Record how often the rover drives straight, steers left and steers right.",
+                "template": "import machine\nimport time\nfrom octoliner import Octoliner\nfrom lineRobot import Robot\n\nrobot = Robot()\nsensor = Octoliner()\nsensor.begin(machine.I2C(scl=machine.Pin(22), sda=machine.Pin(21), freq=100000))\nsensor.set_sensitivity(243)\nthreshold = 700\nspeed = 15\nslow = 3\nlost = 0\nsteps = 0\nstraight_count = 0\nleft_count = 0\nright_count = 0\ntry:\n    while True:\n        if steps >= 400:\n            break\n        steps += 1\n        data = sensor.analog_read_all()\n        left = max(data[5:8]) > threshold\n        center = max(data[3:5]) > threshold\n        right = max(data[0:3]) > threshold\n        if not (left or center or right):\n            lost += 1\n            if lost >= 15:\n                break\n            time.sleep(0.02)\n            continue\n        lost = 0\n        wheels = None\n        # TODO: Choose wheels and update exactly one counter.\n        if wheels not in ((speed, speed), (slow, speed), (speed, slow)):\n            print(\"Choose a steering action first.\")\n            break\n        print(\"Counts\", straight_count, left_count, right_count)\n        robot.run_motors_speed(wheels[0], wheels[1])\n        time.sleep(0.02)\nfinally:\n    robot.stop()\nprint(\"Counts\", straight_count, left_count, right_count)\n",
+                "executionMode": "lab-only"
+            },
+            {
+                "str_id": "pilot_load_report",
+                "name": "Decode the Flight Recorder",
+                "sn": 42,
+                "url": "https://raw.githubusercontent.com/autolab-fi/Metropolia-Line-Python-Course/main/lessons/module_12/pilot_load_report.md",
+                "description": "The rover may lose the trail. Record eight steps of its journey and report how often the centre sensors see a weak signal.",
+                "template": "import machine\nimport time\nfrom octoliner import Octoliner\nfrom lineRobot import Robot\n\nrobot = Robot()\nsensor = Octoliner()\nsensor.begin(machine.I2C(scl=machine.Pin(22), sda=machine.Pin(21), freq=100000))\nsensor.set_sensitivity(243)\nlimit = 700\nreadings = []\ntry:\n    for step in range(8):\n        robot.move_forward_distance(2)\n        time.sleep(0.1)\n        data = sensor.analog_read_all()\n        readings.append(max(data[3], data[4]))\nfinally:\n    robot.stop()\nprint(\"Scan\", *readings)\n# TODO: Print WARNING or OK for each step, then the total WARNING count.\n",
+                "executionMode": "lab-only"
+            }
+        ]
     }
 ]
